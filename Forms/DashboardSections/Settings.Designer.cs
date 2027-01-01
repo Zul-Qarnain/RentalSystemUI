@@ -48,12 +48,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             // lblTitle
             // 
             lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            lblTitle.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
-            lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)67)), ((int)((byte)24)), ((int)((byte)255)));
+            lblTitle.Font = Styles.Header;
+            lblTitle.ForeColor = Styles.Blue;
             lblTitle.Location = new System.Drawing.Point(0, 0);
             lblTitle.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblTitle.Name = "lblTitle";
-            lblTitle.Padding = new System.Windows.Forms.Padding(29, 42, 0, 0);
+            lblTitle.Padding = new System.Windows.Forms.Padding(32, 48, 0, 0);
             lblTitle.Size = new System.Drawing.Size(1714, 133);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "Account Settings";
@@ -67,13 +67,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             contentFlow.Location = new System.Drawing.Point(0, 133);
             contentFlow.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             contentFlow.Name = "contentFlow";
-            contentFlow.Padding = new System.Windows.Forms.Padding(29, 33, 29, 33);
+            contentFlow.Padding = new System.Windows.Forms.Padding(32, 32, 32, 32);
             contentFlow.Size = new System.Drawing.Size(1714, 1093);
             contentFlow.TabIndex = 1;
             // 
             // profileCard
             // 
-            profileCard.BackColor = System.Drawing.Color.White;
+            profileCard.BackColor = Styles.Surface;
             profileCard.Controls.Add(lblProfileTitle);
             profileCard.Controls.Add(lblFullName);
             profileCard.Controls.Add(_inputName);
@@ -82,11 +82,11 @@ namespace RentalSystemUI.Forms.DashboardSections
             profileCard.Controls.Add(lblPhone);
             profileCard.Controls.Add(_inputPhone);
             profileCard.Controls.Add(btnSave);
-            profileCard.Location = new System.Drawing.Point(29, 33);
-            profileCard.Margin = new System.Windows.Forms.Padding(0, 0, 34, 40);
+            profileCard.Location = new System.Drawing.Point(32, 32);
+            profileCard.Margin = new System.Windows.Forms.Padding(0, 0, 32, 40);
             profileCard.Name = "profileCard";
-            profileCard.Radius = 20;
-            profileCard.Shadow = 5;
+            profileCard.Radius = Styles.RadiusCard;
+            profileCard.Shadow = 8;
             profileCard.Size = new System.Drawing.Size(714, 700);
             profileCard.TabIndex = 0;
             // 
@@ -94,7 +94,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             lblProfileTitle.AutoSizeMode = AntdUI.TAutoSize.Auto;
             lblProfileTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            lblProfileTitle.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)67)), ((int)((byte)24)), ((int)((byte)255)));
+            lblProfileTitle.ForeColor = Styles.Blue;
             lblProfileTitle.Location = new System.Drawing.Point(34, 40);
             lblProfileTitle.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblProfileTitle.Name = "lblProfileTitle";
@@ -106,8 +106,8 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             lblFullName.AutoSizeMode = AntdUI.TAutoSize.Auto;
             lblFullName.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblFullName.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)163)), ((int)((byte)174)), ((int)((byte)208)));
-            lblFullName.Location = new System.Drawing.Point(34, 233);
+            lblFullName.ForeColor = Styles.TextGray;
+            lblFullName.Location = new System.Drawing.Point(34, 232);
             lblFullName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblFullName.Name = "lblFullName";
             lblFullName.Size = new System.Drawing.Size(96, 27);
@@ -116,13 +116,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // _inputName
             // 
-            _inputName.BackColor = System.Drawing.Color.FromArgb(((int)((byte)252)), ((int)((byte)253)), ((int)((byte)254)));
-            _inputName.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)224)), ((int)((byte)229)), ((int)((byte)242)));
-            _inputName.Font = new System.Drawing.Font("Segoe UI", 10F);
+            _inputName.BackColor = Styles.Surface;
+            _inputName.BorderColor = Styles.Border;
+            _inputName.Font = Styles.SubHeader;
             _inputName.Location = new System.Drawing.Point(34, 275);
             _inputName.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             _inputName.Name = "_inputName";
-            _inputName.Radius = 10;
+            _inputName.Radius = Styles.RadiusControl;
             _inputName.Size = new System.Drawing.Size(646, 67);
             _inputName.TabIndex = 3;
             // 
@@ -130,8 +130,8 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             lblEmail.AutoSizeMode = AntdUI.TAutoSize.Auto;
             lblEmail.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblEmail.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)163)), ((int)((byte)174)), ((int)((byte)208)));
-            lblEmail.Location = new System.Drawing.Point(34, 350);
+            lblEmail.ForeColor = Styles.TextGray;
+            lblEmail.Location = new System.Drawing.Point(34, 352);
             lblEmail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblEmail.Name = "lblEmail";
             lblEmail.Size = new System.Drawing.Size(132, 27);
@@ -140,13 +140,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // _inputEmail
             // 
-            _inputEmail.BackColor = System.Drawing.Color.FromArgb(((int)((byte)252)), ((int)((byte)253)), ((int)((byte)254)));
-            _inputEmail.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)224)), ((int)((byte)229)), ((int)((byte)242)));
-            _inputEmail.Font = new System.Drawing.Font("Segoe UI", 10F);
+            _inputEmail.BackColor = Styles.Surface;
+            _inputEmail.BorderColor = Styles.Border;
+            _inputEmail.Font = Styles.SubHeader;
             _inputEmail.Location = new System.Drawing.Point(34, 392);
             _inputEmail.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             _inputEmail.Name = "_inputEmail";
-            _inputEmail.Radius = 10;
+            _inputEmail.Radius = Styles.RadiusControl;
             _inputEmail.Size = new System.Drawing.Size(646, 67);
             _inputEmail.TabIndex = 5;
             // 
@@ -154,7 +154,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             lblPhone.AutoSizeMode = AntdUI.TAutoSize.Auto;
             lblPhone.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblPhone.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)163)), ((int)((byte)174)), ((int)((byte)208)));
+            lblPhone.ForeColor = Styles.TextGray;
             lblPhone.Location = new System.Drawing.Point(34, 467);
             lblPhone.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblPhone.Name = "lblPhone";
@@ -164,19 +164,19 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // _inputPhone
             // 
-            _inputPhone.BackColor = System.Drawing.Color.FromArgb(((int)((byte)252)), ((int)((byte)253)), ((int)((byte)254)));
-            _inputPhone.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)224)), ((int)((byte)229)), ((int)((byte)242)));
-            _inputPhone.Font = new System.Drawing.Font("Segoe UI", 10F);
+            _inputPhone.BackColor = Styles.Surface;
+            _inputPhone.BorderColor = Styles.Border;
+            _inputPhone.Font = Styles.SubHeader;
             _inputPhone.Location = new System.Drawing.Point(34, 508);
             _inputPhone.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             _inputPhone.Name = "_inputPhone";
-            _inputPhone.Radius = 10;
+            _inputPhone.Radius = Styles.RadiusControl;
             _inputPhone.Size = new System.Drawing.Size(646, 67);
             _inputPhone.TabIndex = 7;
             // 
             // btnSave
             // 
-            btnSave.BackColor = System.Drawing.Color.FromArgb(((int)((byte)67)), ((int)((byte)24)), ((int)((byte)255)));
+            btnSave.BackColor = Styles.Blue;
             btnSave.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             btnSave.Location = new System.Drawing.Point(34, 600);
             btnSave.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
@@ -190,18 +190,18 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // passwordCard
             // 
-            passwordCard.BackColor = System.Drawing.Color.White;
+            passwordCard.BackColor = Styles.Surface;
             passwordCard.Controls.Add(lblPassTitle);
             passwordCard.Controls.Add(lblCurrentPass);
             passwordCard.Controls.Add(_inputOldPassword);
             passwordCard.Controls.Add(lblNewPass);
             passwordCard.Controls.Add(_inputNewPassword);
             passwordCard.Controls.Add(btnPass);
-            passwordCard.Location = new System.Drawing.Point(777, 33);
+            passwordCard.Location = new System.Drawing.Point(778, 32);
             passwordCard.Margin = new System.Windows.Forms.Padding(0, 0, 0, 40);
             passwordCard.Name = "passwordCard";
-            passwordCard.Radius = 20;
-            passwordCard.Shadow = 5;
+            passwordCard.Radius = Styles.RadiusCard;
+            passwordCard.Shadow = 8;
             passwordCard.Size = new System.Drawing.Size(571, 533);
             passwordCard.TabIndex = 1;
             // 
@@ -209,7 +209,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             lblPassTitle.AutoSizeMode = AntdUI.TAutoSize.Auto;
             lblPassTitle.Font = new System.Drawing.Font("Segoe UI", 16F, System.Drawing.FontStyle.Bold);
-            lblPassTitle.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)67)), ((int)((byte)24)), ((int)((byte)255)));
+            lblPassTitle.ForeColor = Styles.Blue;
             lblPassTitle.Location = new System.Drawing.Point(34, 40);
             lblPassTitle.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblPassTitle.Name = "lblPassTitle";
@@ -221,7 +221,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             lblCurrentPass.AutoSizeMode = AntdUI.TAutoSize.Auto;
             lblCurrentPass.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblCurrentPass.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)163)), ((int)((byte)174)), ((int)((byte)208)));
+            lblCurrentPass.ForeColor = Styles.TextGray;
             lblCurrentPass.Location = new System.Drawing.Point(34, 133);
             lblCurrentPass.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblCurrentPass.Name = "lblCurrentPass";
@@ -231,13 +231,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // _inputOldPassword
             // 
-            _inputOldPassword.BackColor = System.Drawing.Color.FromArgb(((int)((byte)252)), ((int)((byte)253)), ((int)((byte)254)));
-            _inputOldPassword.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)224)), ((int)((byte)229)), ((int)((byte)242)));
-            _inputOldPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
+            _inputOldPassword.BackColor = Styles.Surface;
+            _inputOldPassword.BorderColor = Styles.Border;
+            _inputOldPassword.Font = Styles.SubHeader;
             _inputOldPassword.Location = new System.Drawing.Point(34, 175);
             _inputOldPassword.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             _inputOldPassword.Name = "_inputOldPassword";
-            _inputOldPassword.Radius = 10;
+            _inputOldPassword.Radius = Styles.RadiusControl;
             _inputOldPassword.Size = new System.Drawing.Size(503, 67);
             _inputOldPassword.TabIndex = 2;
             _inputOldPassword.UseSystemPasswordChar = true;
@@ -246,7 +246,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             lblNewPass.AutoSizeMode = AntdUI.TAutoSize.Auto;
             lblNewPass.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            lblNewPass.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)163)), ((int)((byte)174)), ((int)((byte)208)));
+            lblNewPass.ForeColor = Styles.TextGray;
             lblNewPass.Location = new System.Drawing.Point(34, 258);
             lblNewPass.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             lblNewPass.Name = "lblNewPass";
@@ -256,13 +256,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // _inputNewPassword
             // 
-            _inputNewPassword.BackColor = System.Drawing.Color.FromArgb(((int)((byte)252)), ((int)((byte)253)), ((int)((byte)254)));
-            _inputNewPassword.BorderColor = System.Drawing.Color.FromArgb(((int)((byte)224)), ((int)((byte)229)), ((int)((byte)242)));
-            _inputNewPassword.Font = new System.Drawing.Font("Segoe UI", 10F);
+            _inputNewPassword.BackColor = Styles.Surface;
+            _inputNewPassword.BorderColor = Styles.Border;
+            _inputNewPassword.Font = Styles.SubHeader;
             _inputNewPassword.Location = new System.Drawing.Point(34, 300);
             _inputNewPassword.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             _inputNewPassword.Name = "_inputNewPassword";
-            _inputNewPassword.Radius = 10;
+            _inputNewPassword.Radius = Styles.RadiusControl;
             _inputNewPassword.Size = new System.Drawing.Size(503, 67);
             _inputNewPassword.TabIndex = 4;
             _inputNewPassword.UseSystemPasswordChar = true;
@@ -271,7 +271,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             btnPass.BorderWidth = 1F;
             btnPass.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            btnPass.ForeColor = System.Drawing.Color.FromArgb(((int)((byte)67)), ((int)((byte)24)), ((int)((byte)255)));
+            btnPass.ForeColor = Styles.Blue;
             btnPass.Location = new System.Drawing.Point(34, 417);
             btnPass.Margin = new System.Windows.Forms.Padding(4, 5, 4, 5);
             btnPass.Name = "btnPass";
@@ -285,7 +285,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            BackColor = System.Drawing.Color.FromArgb(((int)((byte)244)), ((int)((byte)247)), ((int)((byte)254)));
+            BackColor = Styles.Page;
             ClientSize = new System.Drawing.Size(1714, 1226);
             Controls.Add(contentFlow);
             Controls.Add(lblTitle);

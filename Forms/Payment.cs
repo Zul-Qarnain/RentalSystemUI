@@ -118,7 +118,7 @@ namespace RentalSystemUI.Forms
 
         private void SetupUIComponents()
         {
-            try { lblLogo.Text = "Payment"; } catch { }
+            try { lblLogo.Text = "Payment Details"; } catch { }
 
             try
             {

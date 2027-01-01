@@ -174,12 +174,12 @@ namespace RentalSystemUI.Forms
             // Image List Panel - Shows selected images with remove buttons
             this.pnlImageList = new System.Windows.Forms.FlowLayoutPanel 
             { 
-                Location = new System.Drawing.Point(30, 420), 
+                Location = new System.Drawing.Point(30, 424), 
                 Size = new System.Drawing.Size(350, 100), 
                 AutoScroll = true,
                 FlowDirection = System.Windows.Forms.FlowDirection.TopDown,
                 WrapContents = false,
-                BackColor = System.Drawing.Color.FromArgb(248, 250, 252),
+                BackColor = Styles.Page,
                 BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle
             };
 
@@ -188,8 +188,8 @@ namespace RentalSystemUI.Forms
             this.btnSave.Type = AntdUI.TTypeMini.Primary;
             this.btnSave.Location = new System.Drawing.Point(560, 480);
             this.btnSave.Size = new System.Drawing.Size(220, 45);
-            this.btnSave.BackColor = System.Drawing.Color.Blue;
-            this.btnSave.ForeColor = System.Drawing.Color.White;
+            this.btnSave.BackColor = Styles.Accent;
+            this.btnSave.ForeColor = Styles.Surface;
 
             this.btnCancel.Text = "Cancel";
             this.btnCancel.Type = AntdUI.TTypeMini.Default;

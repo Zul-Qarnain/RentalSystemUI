@@ -68,7 +68,7 @@ namespace RentalSystemUI.Forms
                 bool isRented = prop.Status == "Rented" || !prop.AvailabilityStatus;
                 if (isRented)
                 {
-                    btnBook.Text = "ALREADY BOOKED";
+                    btnBook.Text = "Already booked";
                     btnBook.Enabled = false;
                     btnBook.Type = TTypeMini.Default; // Grey button
                     btnBook.BackColor = Color.LightGray;
@@ -102,7 +102,7 @@ namespace RentalSystemUI.Forms
             lbl.Text = "• " + text;
             lbl.AutoSize = true;
             lbl.Font = new Font("Segoe UI", 10);
-            lbl.Margin = new Padding(0, 5, 20, 5);
+            lbl.Margin = new Padding(0, 4, 20, 4);
             flowAmenities.Controls.Add(lbl);
         }
 

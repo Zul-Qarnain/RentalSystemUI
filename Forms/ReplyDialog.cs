@@ -17,7 +17,7 @@ namespace RentalSystemUI.Forms
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
-            BackColor = Color.White;
+            BackColor = Styles.Surface;
 
             var lblTitle = new AntdUI.Label
             {
@@ -31,7 +31,7 @@ namespace RentalSystemUI.Forms
             var lblOriginal = new AntdUI.Label
             {
                 Text = $"Original Review: \"{originalComment}\"",
-                Font = new Font("Segoe UI", 9, FontStyle.Italic),
+                Font = Styles.Normal,
                 ForeColor = Styles.TextGray,
                 Location = new Point(20, 50),
                 MaximumSize = new Size(440, 40),
@@ -45,7 +45,7 @@ namespace RentalSystemUI.Forms
                 Location = new Point(20, 100),
                 Size = new Size(440, 120),
                 Multiline = true,
-                Radius = 8
+                Radius = Styles.RadiusControl
             };
 
             var btnSubmit = new AntdUI.Button
@@ -54,7 +54,7 @@ namespace RentalSystemUI.Forms
                 Type = TTypeMini.Primary,
                 Location = new Point(300, 240),
                 Size = new Size(160, 40),
-                Radius = 8
+                Radius = Styles.RadiusControl
             };
 
             var btnCancel = new AntdUI.Button
@@ -63,7 +63,7 @@ namespace RentalSystemUI.Forms
                 Type = TTypeMini.Default,
                 Location = new Point(180, 240),
                 Size = new Size(100, 40),
-                Radius = 8
+                Radius = Styles.RadiusControl
             };
 
             btnSubmit.Click += (s, e) =>

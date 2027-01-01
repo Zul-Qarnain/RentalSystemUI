@@ -27,7 +27,7 @@ namespace RentalSystemUI.Forms
             MinimizeBox = false;
             
             // Header
-            var header = new System.Windows.Forms.Panel { Dock = DockStyle.Top, Height = 50, BackColor = Color.White };
+            var header = new System.Windows.Forms.Panel { Dock = DockStyle.Top, Height = 50, BackColor = Styles.Surface };
             var lblTitle = new AntdUI.Label { Text = "Ask AI Assistant", Dock = DockStyle.Fill, Font = new Font("Segoe UI", 12, FontStyle.Bold), TextAlign = ContentAlignment.MiddleCenter };
             
             var btnClose = new AntdUI.Button
@@ -36,7 +36,7 @@ namespace RentalSystemUI.Forms
                 Dock = DockStyle.Right,
                 Width = 50,
                 Type = TTypeMini.Default,
-                ForeColor = Color.Red,
+                ForeColor = Styles.Error,
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
                 Cursor = Cursors.Hand
             };
@@ -55,7 +55,7 @@ namespace RentalSystemUI.Forms
             lblTitle.MouseUp += (s, e) => dragging = false;
 
             // Input Area
-            var pnlInput = new System.Windows.Forms.Panel { Dock = DockStyle.Bottom, Height = 60, Padding = new Padding(10), BackColor = Color.WhiteSmoke };
+            var pnlInput = new System.Windows.Forms.Panel { Dock = DockStyle.Bottom, Height = 60, Padding = new Padding(10), BackColor = Styles.Page };
             btnSend = new AntdUI.Button { Text = "Send", Dock = DockStyle.Right, Width = 80, Type = TTypeMini.Primary };
             txtInput = new AntdUI.Input { PlaceholderText = "Type your question...", Dock = DockStyle.Fill }; // Removed Margins
             
@@ -75,8 +75,8 @@ namespace RentalSystemUI.Forms
                 FlowDirection = FlowDirection.TopDown,
                 WrapContents = false,
                 AutoScroll = true,
-                BackColor = Color.White,
-                Padding = new Padding(10)
+                BackColor = Styles.Surface,
+                Padding = new Padding(8)
             };
             Controls.Add(flowMessages);
 
@@ -115,7 +115,7 @@ namespace RentalSystemUI.Forms
                 AutoSize = true,
                 MaximumSize = new Size(flowMessages.Width - 40, 0),
                 Padding = new Padding(10),
-                BackColor = isUser ? Color.FromArgb(22, 119, 255) : Color.FromArgb(240, 240, 240),
+                BackColor = isUser ? Styles.Accent : Styles.Page,
                 Margin = new Padding(3, 3, 3, 10) // Space between messages
             };
 
@@ -129,7 +129,7 @@ namespace RentalSystemUI.Forms
                 Dock = DockStyle.None, // AutoSize label
                 AutoSize = true,
                 MaximumSize = new Size(flowMessages.Width - 60, 0),
-                ForeColor = isUser ? Color.White : Color.Black,
+                ForeColor = isUser ? Styles.Surface : Styles.TextPrimary,
                 Font = new Font("Segoe UI", 10),
                 BackColor = Color.Transparent
             };

@@ -240,7 +240,7 @@ namespace RentalSystemUI.Forms
 
             if (flowListings.Padding.Left != leftPadding)
             {
-                flowListings.Padding = new Padding(leftPadding, 10, 0, 10);
+                flowListings.Padding = new Padding(leftPadding, 8, 0, 8);
             }
         }
 
@@ -286,7 +286,7 @@ namespace RentalSystemUI.Forms
 
         private void AddProperty(int id, string title, string location, string price, string rating, string badge, string imagePath, string status)
         {
-            AntdUI.Panel card = new AntdUI.Panel { Size = new Size(320, 420), Radius = 12, BackColor = Color.White, Margin = new Padding(15), Shadow = 10, ShadowColor = Color.FromArgb(20, 0, 0, 0), Cursor = Cursors.Hand };
+            AntdUI.Panel card = new AntdUI.Panel { Size = new Size(320, 420), Radius = Styles.RadiusCard, BackColor = Styles.Surface, Margin = new Padding(15), Shadow = 8, ShadowColor = Color.FromArgb(20, 0, 0, 0), Cursor = Cursors.Hand };
 
 
             card.Click += (s, e) => OpenDetailsPage(id);
@@ -315,10 +315,10 @@ namespace RentalSystemUI.Forms
             pnlDetails.Click += (s, e) => OpenDetailsPage(id);
 
             System.Windows.Forms.Label lblTitle = new System.Windows.Forms.Label { Text = title, Font = new Font("Segoe UI", 12, FontStyle.Bold), AutoSize = true, Location = new Point(10, 10) };
-            System.Windows.Forms.Label lblRating = new System.Windows.Forms.Label { Text = "★ " + rating, Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Color.Black, AutoSize = true, Location = new Point(250, 12) };
-            System.Windows.Forms.Label lblLoc = new System.Windows.Forms.Label { Text = location, Font = new Font("Segoe UI", 9), ForeColor = Color.Gray, AutoSize = true, Location = new Point(10, 35) };
-            System.Windows.Forms.Label lblPrice = new System.Windows.Forms.Label { Text = price, Font = new Font("Segoe UI", 14, FontStyle.Bold), ForeColor = Color.Black, AutoSize = true, Location = new Point(10, 90) };
-            System.Windows.Forms.Label lblMonth = new System.Windows.Forms.Label { Text = " / month", Font = new Font("Segoe UI", 10), ForeColor = Color.Gray, AutoSize = true, Location = new Point(10 + lblPrice.PreferredWidth, 95) };
+            System.Windows.Forms.Label lblRating = new System.Windows.Forms.Label { Text = "★ " + rating, Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Styles.TextPrimary, AutoSize = true, Location = new Point(250, 12) };
+            System.Windows.Forms.Label lblLoc = new System.Windows.Forms.Label { Text = location, Font = new Font("Segoe UI", 9), ForeColor = Styles.TextSecondary, AutoSize = true, Location = new Point(10, 35) };
+            System.Windows.Forms.Label lblPrice = new System.Windows.Forms.Label { Text = price, Font = new Font("Segoe UI", 14, FontStyle.Bold), ForeColor = Styles.TextPrimary, AutoSize = true, Location = new Point(10, 90) };
+            System.Windows.Forms.Label lblMonth = new System.Windows.Forms.Label { Text = " / month", Font = new Font("Segoe UI", 10), ForeColor = Styles.TextSecondary, AutoSize = true, Location = new Point(10 + lblPrice.PreferredWidth, 95) };
 
             pnlDetails.Controls.Add(lblMonth); pnlDetails.Controls.Add(lblPrice); pnlDetails.Controls.Add(lblLoc); pnlDetails.Controls.Add(lblRating); pnlDetails.Controls.Add(lblTitle);
 
@@ -326,11 +326,11 @@ namespace RentalSystemUI.Forms
             {
                 AntdUI.Button btnBooked = new AntdUI.Button
                 {
-                    Text = "BOOKED",
+                    Text = "Booked",
                     Type = TTypeMini.Error,
                     Size = new Size(80, 26),
                     Location = new Point(10, 10),
-                    Radius = 4,
+                    Radius = Styles.RadiusControl,
                     Cursor = Cursors.Arrow // Non-clickable look
                 };
                 pic.Controls.Add(btnBooked);
@@ -343,7 +343,7 @@ namespace RentalSystemUI.Forms
                 Ghost = true,
                 Size = new Size(290, 40),
                 Location = new Point(15, 125),
-                Radius = 8
+                Radius = Styles.RadiusControl
             };
             btnView.Click += (s, e) => OpenDetailsPage(id);
             pnlDetails.Controls.Add(btnView);

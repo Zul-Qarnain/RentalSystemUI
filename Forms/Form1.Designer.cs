@@ -76,7 +76,7 @@
             this.lblSub.BackColor = System.Drawing.Color.Transparent;
             this.lblSub.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.lblSub.ForeColor = System.Drawing.Color.LightGray;
-            this.lblSub.Location = new System.Drawing.Point(36, 330);
+            this.lblSub.Location = new System.Drawing.Point(36, 344);
             this.lblSub.Name = "lblSub";
             this.lblSub.Size = new System.Drawing.Size(330, 56);
             this.lblSub.TabIndex = 0;
@@ -88,7 +88,7 @@
             this.lblBlue.BackColor = System.Drawing.Color.Transparent;
             this.lblBlue.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
             this.lblBlue.ForeColor = System.Drawing.Color.FromArgb(59, 130, 246);
-            this.lblBlue.Location = new System.Drawing.Point(36, 265);
+            this.lblBlue.Location = new System.Drawing.Point(36, 280);
             this.lblBlue.Name = "lblBlue";
             this.lblBlue.Size = new System.Drawing.Size(212, 54);
             this.lblBlue.TabIndex = 1;
@@ -177,10 +177,10 @@
             // 
             // btnSignupGoogle
             // 
-            this.btnSignupGoogle.BackColor = System.Drawing.Color.DarkCyan;
-            this.btnSignupGoogle.Location = new System.Drawing.Point(0, 470);
+            this.btnSignupGoogle.Location = new System.Drawing.Point(0, 476);
             this.btnSignupGoogle.Name = "btnSignupGoogle";
-            this.btnSignupGoogle.Size = new System.Drawing.Size(205, 40);
+            this.btnSignupGoogle.Size = new System.Drawing.Size(206, 48);
+            this.btnSignupGoogle.Radius = 8;
             this.btnSignupGoogle.TabIndex = 0;
             this.btnSignupGoogle.Text = "Google";
             this.btnSignupGoogle.Type = AntdUI.TTypeMini.Default;
@@ -188,9 +188,10 @@
             // 
             // btnSignupFB
             // 
-            this.btnSignupFB.Location = new System.Drawing.Point(215, 470);
+            this.btnSignupFB.Location = new System.Drawing.Point(214, 476);
             this.btnSignupFB.Name = "btnSignupFB";
-            this.btnSignupFB.Size = new System.Drawing.Size(205, 40);
+            this.btnSignupFB.Size = new System.Drawing.Size(206, 48);
+            this.btnSignupFB.Radius = 8;
             this.btnSignupFB.TabIndex = 1;
             this.btnSignupFB.Text = "Facebook";
             this.btnSignupFB.Type = AntdUI.TTypeMini.Default;
@@ -200,7 +201,7 @@
             // 
             this.lblSignupOr.AutoSize = true;
             this.lblSignupOr.ForeColor = System.Drawing.Color.Gray;
-            this.lblSignupOr.Location = new System.Drawing.Point(155, 440);
+            this.lblSignupOr.Location = new System.Drawing.Point(138, 440);
             this.lblSignupOr.Name = "lblSignupOr";
             this.lblSignupOr.Size = new System.Drawing.Size(143, 25);
             this.lblSignupOr.TabIndex = 2;
@@ -211,7 +212,7 @@
             this.btnSignup.Location = new System.Drawing.Point(0, 380);
             this.btnSignup.Name = "btnSignup";
             this.btnSignup.Radius = 8;
-            this.btnSignup.Size = new System.Drawing.Size(420, 45);
+            this.btnSignup.Size = new System.Drawing.Size(420, 48);
             this.btnSignup.TabIndex = 3;
             this.btnSignup.Text = "Create Account";
             this.btnSignup.Type = AntdUI.TTypeMini.Primary;
@@ -219,11 +220,11 @@
             // 
             // chkAgree
             // 
-            this.chkAgree.Location = new System.Drawing.Point(5, 340);
+            this.chkAgree.Location = new System.Drawing.Point(0, 340);
             this.chkAgree.Name = "chkAgree";
             this.chkAgree.Size = new System.Drawing.Size(400, 30);
             this.chkAgree.TabIndex = 4;
-            this.chkAgree.Text = "I agree to Terms of Service";
+            this.chkAgree.Text = "I agree to the Terms of Service";
             // 
             // txtSignupPass
             // 
@@ -239,7 +240,7 @@
             // 
             this.txtSignupEmail.Location = new System.Drawing.Point(0, 240);
             this.txtSignupEmail.Name = "txtSignupEmail";
-            this.txtSignupEmail.PlaceholderText = "Email Address";
+            this.txtSignupEmail.PlaceholderText = "Email address";
             this.txtSignupEmail.Radius = 8;
             this.txtSignupEmail.Size = new System.Drawing.Size(420, 40);
             this.txtSignupEmail.TabIndex = 6;
@@ -248,7 +249,7 @@
             // 
             this.txtSignupPhone.Location = new System.Drawing.Point(0, 190);
             this.txtSignupPhone.Name = "txtSignupPhone";
-            this.txtSignupPhone.PlaceholderText = "Phone Number";
+            this.txtSignupPhone.PlaceholderText = "Phone number";
             this.txtSignupPhone.Radius = 8;
             this.txtSignupPhone.Size = new System.Drawing.Size(420, 40);
             this.txtSignupPhone.TabIndex = 7;
@@ -257,7 +258,7 @@
             // 
             this.txtSignupName.Location = new System.Drawing.Point(0, 140);
             this.txtSignupName.Name = "txtSignupName";
-            this.txtSignupName.PlaceholderText = "Full Name";
+            this.txtSignupName.PlaceholderText = "Full name";
             this.txtSignupName.Radius = 8;
             this.txtSignupName.Size = new System.Drawing.Size(420, 40);
             this.txtSignupName.TabIndex = 8;
@@ -300,7 +301,7 @@
             this.lblLoginLink.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblLoginLink.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblLoginLink.ForeColor = System.Drawing.Color.FromArgb(37, 99, 235);
-            this.lblLoginLink.Location = new System.Drawing.Point(172, 5);
+            this.lblLoginLink.Location = new System.Drawing.Point(93, 536);
             this.lblLoginLink.Name = "lblLoginLink";
             this.lblLoginLink.Size = new System.Drawing.Size(233, 25);
             this.lblLoginLink.TabIndex = 10;
@@ -311,11 +312,11 @@
             // 
             this.lblSignupTitle.AutoSize = true;
             this.lblSignupTitle.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblSignupTitle.Location = new System.Drawing.Point(0, 19);
+            this.lblSignupTitle.Location = new System.Drawing.Point(0, 20);
             this.lblSignupTitle.Name = "lblSignupTitle";
             this.lblSignupTitle.Size = new System.Drawing.Size(276, 48);
             this.lblSignupTitle.TabIndex = 11;
-            this.lblSignupTitle.Text = "Create Account";
+            this.lblSignupTitle.Text = "Create account";
             // 
             // pnlLogin
             // 
@@ -341,18 +342,19 @@
             this.lblForgot.Cursor = System.Windows.Forms.Cursors.Hand;
             this.lblForgot.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
             this.lblForgot.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
-            this.lblForgot.Location = new System.Drawing.Point(245, 282);
+            this.lblForgot.Location = new System.Drawing.Point(256, 280);
             this.lblForgot.Name = "lblForgot";
             this.lblForgot.Size = new System.Drawing.Size(164, 25);
             this.lblForgot.TabIndex = 9;
-            this.lblForgot.Text = "Forgot Password?";
+            this.lblForgot.Text = "Forgot password?";
             this.lblForgot.Click += new System.EventHandler(this.lblForgot_Click);
             // 
             // btnFacebook
             // 
-            this.btnFacebook.Location = new System.Drawing.Point(215, 70);
+            this.btnFacebook.Location = new System.Drawing.Point(214, 68);
             this.btnFacebook.Name = "btnFacebook";
-            this.btnFacebook.Size = new System.Drawing.Size(205, 45);
+            this.btnFacebook.Size = new System.Drawing.Size(206, 48);
+            this.btnFacebook.Radius = 8;
             this.btnFacebook.TabIndex = 0;
             this.btnFacebook.Text = "Facebook";
             this.btnFacebook.Type = AntdUI.TTypeMini.Default;
@@ -360,10 +362,10 @@
             // 
             // btnGoogle
             // 
-            this.btnGoogle.BackColor = System.Drawing.Color.DarkCyan;
-            this.btnGoogle.Location = new System.Drawing.Point(0, 70);
+            this.btnGoogle.Location = new System.Drawing.Point(0, 68);
             this.btnGoogle.Name = "btnGoogle";
-            this.btnGoogle.Size = new System.Drawing.Size(205, 45);
+            this.btnGoogle.Size = new System.Drawing.Size(206, 48);
+            this.btnGoogle.Radius = 8;
             this.btnGoogle.TabIndex = 1;
             this.btnGoogle.Text = "Google";
             this.btnGoogle.Type = AntdUI.TTypeMini.Default;
@@ -373,7 +375,7 @@
             // 
             this.labelOr.AutoSize = true;
             this.labelOr.ForeColor = System.Drawing.Color.Gray;
-            this.labelOr.Location = new System.Drawing.Point(155, 130);
+            this.labelOr.Location = new System.Drawing.Point(138, 132);
             this.labelOr.Name = "labelOr";
             this.labelOr.Size = new System.Drawing.Size(143, 25);
             this.labelOr.TabIndex = 2;
@@ -396,15 +398,15 @@
             this.btnSignIn.Location = new System.Drawing.Point(0, 320);
             this.btnSignIn.Name = "btnSignIn";
             this.btnSignIn.Radius = 8;
-            this.btnSignIn.Size = new System.Drawing.Size(420, 50);
+            this.btnSignIn.Size = new System.Drawing.Size(420, 48);
             this.btnSignIn.TabIndex = 4;
-            this.btnSignIn.Text = "Sign In";
+            this.btnSignIn.Text = "Sign in";
             this.btnSignIn.Type = AntdUI.TTypeMini.Primary;
             this.btnSignIn.Click += new System.EventHandler(this.btnSignIn_Click);
             // 
             // checkbox1
             // 
-            this.checkbox1.Location = new System.Drawing.Point(5, 275);
+            this.checkbox1.Location = new System.Drawing.Point(0, 276);
             this.checkbox1.Name = "checkbox1";
             this.checkbox1.Size = new System.Drawing.Size(192, 34);
             this.checkbox1.TabIndex = 5;
@@ -416,17 +418,17 @@
             this.txtLoginPass.Name = "txtLoginPass";
             this.txtLoginPass.PlaceholderText = "Password";
             this.txtLoginPass.Radius = 8;
-            this.txtLoginPass.Size = new System.Drawing.Size(420, 45);
+            this.txtLoginPass.Size = new System.Drawing.Size(420, 44);
             this.txtLoginPass.TabIndex = 6;
             this.txtLoginPass.UseSystemPasswordChar = true;
             // 
             // txtLoginEmail
             // 
-            this.txtLoginEmail.Location = new System.Drawing.Point(0, 160);
+            this.txtLoginEmail.Location = new System.Drawing.Point(0, 168);
             this.txtLoginEmail.Name = "txtLoginEmail";
-            this.txtLoginEmail.PlaceholderText = "Email Address";
+            this.txtLoginEmail.PlaceholderText = "Email address";
             this.txtLoginEmail.Radius = 8;
-            this.txtLoginEmail.Size = new System.Drawing.Size(420, 45);
+            this.txtLoginEmail.Size = new System.Drawing.Size(420, 44);
             this.txtLoginEmail.TabIndex = 7;
             // 
             // label4
@@ -437,7 +439,7 @@
             this.label4.Name = "label4";
             this.label4.Size = new System.Drawing.Size(297, 54);
             this.label4.TabIndex = 8;
-            this.label4.Text = "Welcome Back";
+            this.label4.Text = "Welcome back";
             // 
             // Form1
             // 

@@ -36,14 +36,14 @@ namespace RentalSystemUI.Forms
         private System.Windows.Forms.Panel _header = null!;
 
         // Theme
-        private readonly Color _bgApp = ColorTranslator.FromHtml("#f6f7f8");
-        private readonly Color _bgSurface = Color.White;
-        private readonly Color _border = ColorTranslator.FromHtml("#e2e8f0");
-        private readonly Color _textMain = ColorTranslator.FromHtml("#0f172a");
-        private readonly Color _textSub = ColorTranslator.FromHtml("#64748b");
-        private readonly Color _hover = ColorTranslator.FromHtml("#f8fafc");
-        private readonly Color _accent = ColorTranslator.FromHtml("#2563eb");
-        private readonly Color _selectedBg = ColorTranslator.FromHtml("#f1f5ff");
+        private readonly Color _bgApp = Styles.Page;
+        private readonly Color _bgSurface = Styles.Surface;
+        private readonly Color _border = Styles.Border;
+        private readonly Color _textMain = Styles.TextPrimary;
+        private readonly Color _textSub = Styles.TextSecondary;
+        private readonly Color _hover = Styles.Page;
+        private readonly Color _accent = Styles.Accent;
+        private readonly Color _selectedBg = Styles.LightBlue;
 
         public UserDashboard(int tenantId)
         {
@@ -154,7 +154,7 @@ namespace RentalSystemUI.Forms
             _lblRole = new AntdUI.Label
             {
                 Text = "Find your home",
-                Font = new Font("Segoe UI", 9, FontStyle.Regular),
+                Font = Styles.Normal,
                 ForeColor = _textSub,
                 AutoSize = true,
                 Location = new Point(0, 62)
@@ -231,7 +231,7 @@ namespace RentalSystemUI.Forms
             {
                 Text = "Sign Out",
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                ForeColor = ColorTranslator.FromHtml("#334155"),
+                ForeColor = Styles.TextPrimary,
                 AutoSize = true,
                 Location = new Point(36, 14),
                 BackColor = Color.Transparent
@@ -259,7 +259,7 @@ namespace RentalSystemUI.Forms
             logoutIcon.Click += signOutClick;
             _lblSignOut.Click += signOutClick;
 
-            _signOutPanel.MouseEnter += (s, e) => _signOutPanel.BackColor = ColorTranslator.FromHtml("#eef2ff");
+            _signOutPanel.MouseEnter += (s, e) => _signOutPanel.BackColor = Styles.LightBlue;
             _signOutPanel.MouseLeave += (s, e) => _signOutPanel.BackColor = _hover;
 
             sidebarGrid.Controls.Add(headerPanel, 0, 0);
@@ -289,7 +289,7 @@ namespace RentalSystemUI.Forms
             {
                 Dock = DockStyle.Fill,
                 BackColor = _bgSurface,
-                Padding = new Padding(24, 14, 16, 14)
+                Padding = new Padding(24, 16, 16, 16)
             };
 
             // Header layout: Title (left) + window controls (right)
@@ -309,7 +309,7 @@ namespace RentalSystemUI.Forms
             {
                 Text = "Browse Properties",
                 Font = new Font("Segoe UI", 16, FontStyle.Bold),
-                ForeColor = ColorTranslator.FromHtml("#1e293b"),
+                ForeColor = Styles.TextPrimary,
                 Dock = DockStyle.Fill,
                 AutoSize = false
             };
@@ -354,7 +354,7 @@ namespace RentalSystemUI.Forms
             {
                 Dock = DockStyle.Fill,
                 BackColor = _bgApp,
-                Padding = new Padding(24, 20, 24, 24)
+                Padding = new Padding(24, 24, 24, 24)
             };
 
             _mainGrid.Controls.Add(_header, 0, 0);
@@ -368,7 +368,7 @@ namespace RentalSystemUI.Forms
             var btn = new System.Windows.Forms.Panel
             {
                 Size = new Size(36, 36),
-                BackColor = ColorTranslator.FromHtml("#f8fafc"),
+                BackColor = _hover,
                 Cursor = Cursors.Hand,
                 Margin = new Padding(0),
                 Padding = new Padding(8)
@@ -386,8 +386,8 @@ namespace RentalSystemUI.Forms
             }
 
             btn.Controls.Add(pic);
-            btn.MouseEnter += (s, e) => btn.BackColor = ColorTranslator.FromHtml("#eef2ff");
-            btn.MouseLeave += (s, e) => btn.BackColor = ColorTranslator.FromHtml("#f8fafc");
+            btn.MouseEnter += (s, e) => btn.BackColor = Styles.LightBlue;
+            btn.MouseLeave += (s, e) => btn.BackColor = _hover;
             pic.Click += (s, e) => ToggleSidebar();
 
             return btn;
@@ -401,7 +401,7 @@ namespace RentalSystemUI.Forms
                 Height = 44,
                 BackColor = Color.Transparent,
                 Cursor = Cursors.Hand,
-                Margin = new Padding(0, 2, 0, 2),
+                Margin = new Padding(0, 0, 0, 4),
                 Padding = new Padding(10, 8, 10, 8)
             };
 
@@ -429,8 +429,8 @@ namespace RentalSystemUI.Forms
             var lbl = new AntdUI.Label
             {
                 Text = text,
-                Font = new Font("Segoe UI", 10, FontStyle.Regular),
-                ForeColor = ColorTranslator.FromHtml("#334155"),
+                Font = Styles.SubHeader,
+                ForeColor = Styles.TextPrimary,
                 AutoSize = true,
                 BackColor = Color.Transparent,
                 Location = new Point(42, 11)
@@ -450,8 +450,8 @@ namespace RentalSystemUI.Forms
                             p.BackColor = Color.Transparent;
                         if (c is AntdUI.Label l)
                         {
-                            l.ForeColor = ColorTranslator.FromHtml("#334155");
-                            l.Font = new Font("Segoe UI", 10, FontStyle.Regular);
+                            l.ForeColor = Styles.TextPrimary;
+                            l.Font = Styles.SubHeader;
                         }
                     }
                 }

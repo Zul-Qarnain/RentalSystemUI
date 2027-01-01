@@ -34,12 +34,21 @@ namespace RentalSystemUI.Forms
                     linkResend.LinkColor = Color.Gray;
                     linkResend.Visible = true;
                 }
-                if (lblTimer != null) lblTimer.Visible = true;
+                if (lblTimer != null)
+                {
+                    lblTimer.Visible = true;
+                    lblTimer.Text = "Resend in: 01:00"; // timeLeft starts at 60
+                }
             }
             else
             {
                 if (lblTimer != null) lblTimer.Visible = false;
                 if (linkResend != null) linkResend.Visible = false;
+
+                // No timer row: pull the buttons up under the input
+                if (btnCancel != null) btnCancel.Location = new Point(20, 124);
+                if (btnConfirm != null) btnConfirm.Location = new Point(200, 124);
+                this.ClientSize = new Size(380, 184);
             }
         }
 
@@ -67,14 +76,14 @@ namespace RentalSystemUI.Forms
             if (timeLeft > 0)
             {
                 timeLeft--;
-                lblTimer.Text = $"Resend in: 00:{timeLeft:D2}";
+                lblTimer.Text = $"Resend in: {timeLeft / 60:00}:{timeLeft % 60:00}";
             }
             else
             {
                 timer1.Stop();
                 lblTimer.Text = "Code expired?";
                 linkResend.Enabled = true;
-                linkResend.LinkColor = Color.FromArgb(37, 99, 235);
+                linkResend.LinkColor = RentalSystemUI.Styles.Accent;
             }
         }
 

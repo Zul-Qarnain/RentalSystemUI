@@ -97,10 +97,10 @@ namespace RentalSystemUI.Forms.DashboardSections
             { 
                 Width = 340, 
                 Height = 340, 
-                BackColor = Color.White, 
-                Radius = 20, 
-                Shadow = 10, 
-                Margin = new Padding(0, 0, 20, 25) 
+                BackColor = Styles.Surface, 
+                Radius = Styles.RadiusCard, 
+                Shadow = 8, 
+                Margin = new Padding(0, 0, 20, 24) 
             };
 
             // Image Area
@@ -136,7 +136,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 Text = property.Status, 
                 Location = new Point(20, 20), 
                 Size = new Size(90, 30), 
-                Radius = 15,
+                Radius = Styles.RadiusControl,
                 BorderWidth = 0,
                 Font = Styles.Small,
                 BackColor = Styles.White,

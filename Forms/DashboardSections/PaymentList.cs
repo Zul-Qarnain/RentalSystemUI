@@ -42,13 +42,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 Height = 100,
                 Width = 1000,
-                Radius = 15,
-                Shadow = 5,
-                Margin = new Padding(0, 0, 0, 15),
-                BackColor = Color.White
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
+                Margin = new Padding(0, 0, 0, 16),
+                BackColor = Styles.Surface
             };
 
-            Color stripeColor = p.Status == "Verified" ? Styles.GreenBg : Styles.RedBg;
+            Color stripeColor = p.Status == "Verified" ? Styles.Success : Styles.Error;
             System.Windows.Forms.Panel stripe = new System.Windows.Forms.Panel { Dock = DockStyle.Left, Width = 8, BackColor = stripeColor };
             card.Controls.Add(stripe);
 
@@ -65,7 +65,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             AntdUI.Label lblTenant = new AntdUI.Label { Text = p.TenantName, Font = Styles.CardTitle, Location = new Point(220, 25), AutoSize = true, ForeColor = Styles.DarkBlue };
             AntdUI.Label lblProp = new AntdUI.Label { Text = p.PropertyTitle, ForeColor = Styles.TextGray, Location = new Point(220, 50), AutoSize = true, Font = Styles.Normal };
 
-            AntdUI.Button badge = new AntdUI.Button { Text = p.Status.ToUpper(), BackColor = stripeColor, ForeColor = (p.Status == "Verified" ? Styles.GreenTxt : Styles.RedTxt), Location = new Point(card.Width - 150, 35), Size = new Size(120, 30), Radius = 6, Type = TTypeMini.Default, BorderWidth = 0, Anchor = AnchorStyles.Right | AnchorStyles.Top, Font = Styles.Bold };
+            AntdUI.Button badge = new AntdUI.Button { Text = p.Status, BackColor = (p.Status == "Verified" ? Styles.SuccessBg : Styles.ErrorBg), ForeColor = (p.Status == "Verified" ? Styles.SuccessText : Styles.ErrorText), Location = new Point(card.Width - 150, 35), Size = new Size(120, 30), Radius = 8, Type = TTypeMini.Default, BorderWidth = 0, Anchor = AnchorStyles.Right | AnchorStyles.Top, Font = Styles.Bold };
             card.Controls.Add(badge);
 
             card.Controls.Add(lblProp);

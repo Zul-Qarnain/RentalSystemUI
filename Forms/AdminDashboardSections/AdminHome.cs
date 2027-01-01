@@ -26,7 +26,7 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
 
         private void BuildUI()
         {
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
             Padding = new Padding(0);
 
             var root = new System.Windows.Forms.Panel { Dock = DockStyle.Fill, BackColor = BackColor, Padding = new Padding(20) };
@@ -37,17 +37,17 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
                 Font = new Font("Segoe UI", 22, FontStyle.Bold),
                 Dock = DockStyle.Top,
                 Height = 54,
-                ForeColor = Color.FromArgb(15, 23, 42),
+                ForeColor = Styles.TextPrimary,
                 TextAlign = ContentAlignment.MiddleLeft
             };
 
             var sub = new AntdUI.Label
             {
                 Text = "System summary and key metrics",
-                Font = new Font("Segoe UI", 10, FontStyle.Regular),
+                Font = Styles.SubHeader,
                 Dock = DockStyle.Top,
                 Height = 28,
-                ForeColor = Color.FromArgb(100, 116, 139),
+                ForeColor = Styles.TextSecondary,
                 TextAlign = ContentAlignment.MiddleLeft
             };
 
@@ -57,7 +57,7 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
                 FlowDirection = FlowDirection.LeftToRight,
                 AutoScroll = true,
                 WrapContents = true,
-                Padding = new Padding(0, 10, 0, 0)
+                Padding = new Padding(0, 8, 0, 0)
             };
 
             root.Controls.Add(_statsPanel);
@@ -81,17 +81,17 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
                 return v.ToString() ?? "0";
             }
 
-            _statsPanel.Controls.Add(CreateStatCard("Total Users", GetStatString("TotalUsers"), Color.FromArgb(22, 119, 255)));
-            _statsPanel.Controls.Add(CreateStatCard("Landlords", GetStatString("TotalLandlords"), Color.FromArgb(82, 196, 26)));
-            _statsPanel.Controls.Add(CreateStatCard("Tenants", GetStatString("TotalTenants"), Color.FromArgb(250, 173, 20)));
-            _statsPanel.Controls.Add(CreateStatCard("Transactions", GetStatString("TotalTransactions"), Color.FromArgb(114, 46, 209)));
+            _statsPanel.Controls.Add(CreateStatCard("Total Users", GetStatString("TotalUsers"), Styles.Blue));
+            _statsPanel.Controls.Add(CreateStatCard("Landlords", GetStatString("TotalLandlords"), Styles.Success));
+            _statsPanel.Controls.Add(CreateStatCard("Tenants", GetStatString("TotalTenants"), Styles.Warning));
+            _statsPanel.Controls.Add(CreateStatCard("Transactions", GetStatString("TotalTransactions"), Styles.Purple));
 
             decimal revenue = 0m;
             if (stats != null && stats.TryGetValue("TotalRevenue", out var revObj) && revObj != null)
             {
                 try { revenue = Convert.ToDecimal(revObj); } catch { }
             }
-            _statsPanel.Controls.Add(CreateStatCard("Total Revenue", $"৳{revenue:N0}", Color.FromArgb(245, 34, 45)));
+            _statsPanel.Controls.Add(CreateStatCard("Total Revenue", $"৳{revenue:N0}", Styles.Error));
         }
 
         private Control CreateStatCard(string title, string value, Color color)
@@ -99,17 +99,17 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
             var card = new AntdUI.Panel
             {
                 Size = new Size(260, 140),
-                BackColor = Color.White,
+                BackColor = Styles.Surface,
                 Padding = new Padding(20),
-                Radius = 14,
+                Radius = Styles.RadiusCard,
                 Margin = new Padding(0, 0, 18, 18)
             };
 
             var lblTitle = new AntdUI.Label
             {
                 Text = title,
-                Font = new Font("Segoe UI", 10),
-                ForeColor = Color.FromArgb(100, 116, 139),
+                Font = Styles.SubHeader,
+                ForeColor = Styles.TextSecondary,
                 Dock = DockStyle.Top,
                 Height = 28
             };

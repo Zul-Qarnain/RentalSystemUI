@@ -46,14 +46,14 @@ namespace RentalSystemUI.Forms
             this.FormBorderStyle = FormBorderStyle.None;
             this.DoubleBuffered = true;
             this.Text = "Rental Manager Admin";
-            this.BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            this.BackColor = Styles.Page;
 
             // --- 1. SIDEBAR ---
             _sidebar = new System.Windows.Forms.Panel 
             { 
                 Dock = DockStyle.Left, 
                 Width = 235, 
-                BackColor = Color.White, 
+                BackColor = Styles.Surface, 
                 Padding = new Padding(16) 
             };
             
@@ -62,7 +62,7 @@ namespace RentalSystemUI.Forms
             { 
                 Dock = DockStyle.Right, 
                 Width = 1, 
-                BackColor = ColorTranslator.FromHtml("#e2e8f0") 
+                BackColor = Styles.Border 
             };
             _sidebar.Controls.Add(borderRight);
 
@@ -110,7 +110,7 @@ namespace RentalSystemUI.Forms
             { 
                 Text = "Rental Manager", 
                 Font = new Font("Segoe UI", 12, FontStyle.Bold), 
-                ForeColor = ColorTranslator.FromHtml("#0f172a"), 
+                ForeColor = Styles.TextPrimary, 
                 Location = new Point(0, 35), 
                 AutoSize = true 
             };
@@ -119,7 +119,7 @@ namespace RentalSystemUI.Forms
             { 
                 Text = "Admin Console", 
                 Font = new Font("Segoe UI", 8), 
-                ForeColor = ColorTranslator.FromHtml("#64748b"), 
+                ForeColor = Styles.TextSecondary, 
                 Location = new Point(0, 57), 
                 AutoSize = true 
             };
@@ -134,7 +134,7 @@ namespace RentalSystemUI.Forms
                 Dock = DockStyle.Fill, 
                 FlowDirection = FlowDirection.TopDown, 
                 WrapContents = false, 
-                Padding = new Padding(0, 10, 0, 0) 
+                Padding = new Padding(0, 8, 0, 0) 
             };
             
             string assetsPath = System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, "Assets");
@@ -156,7 +156,7 @@ namespace RentalSystemUI.Forms
             {
                 Dock = DockStyle.Bottom,
                 Height = 50,
-                BackColor = ColorTranslator.FromHtml("#f1f5f9"),
+                BackColor = Styles.Page,
                 Cursor = Cursors.Hand
             };
             
@@ -177,7 +177,7 @@ namespace RentalSystemUI.Forms
             {
                 Text = "Sign Out",
                 Font = new Font("Segoe UI", 10, FontStyle.Bold),
-                ForeColor = ColorTranslator.FromHtml("#334155"),
+                ForeColor = Styles.TextPrimary,
                 Location = new Point(44, 13),
                 AutoSize = true,
                 BackColor = Color.Transparent
@@ -205,8 +205,8 @@ namespace RentalSystemUI.Forms
             logoutIcon.Click += signOutClick;
             _lblSignOut.Click += signOutClick;
             
-            _signOutPanel.MouseEnter += (s, e) => _signOutPanel.BackColor = ColorTranslator.FromHtml("#e2e8f0");
-            _signOutPanel.MouseLeave += (s, e) => _signOutPanel.BackColor = ColorTranslator.FromHtml("#f1f5f9");
+            _signOutPanel.MouseEnter += (s, e) => _signOutPanel.BackColor = Styles.Border;
+            _signOutPanel.MouseLeave += (s, e) => _signOutPanel.BackColor = Styles.Page;
 
             sidebarContent.Controls.Add(_signOutPanel);
 
@@ -217,7 +217,7 @@ namespace RentalSystemUI.Forms
             System.Windows.Forms.Panel mainArea = new System.Windows.Forms.Panel 
             { 
                 Dock = DockStyle.Fill, 
-                BackColor = ColorTranslator.FromHtml("#f6f7f8") 
+                BackColor = Styles.Page 
             };
 
             // Header
@@ -225,8 +225,8 @@ namespace RentalSystemUI.Forms
             { 
                 Dock = DockStyle.Top, 
                 Height = 80, 
-                BackColor = Color.White, 
-                Padding = new Padding(32, 20, 32, 20) 
+                BackColor = Styles.Surface, 
+                Padding = new Padding(32, 16, 32, 16) 
             };
 
             // Page Title
@@ -234,7 +234,7 @@ namespace RentalSystemUI.Forms
             { 
                 Text = "Dashboard Overview", 
                 Font = new Font("Segoe UI", 20, FontStyle.Bold), 
-                ForeColor = ColorTranslator.FromHtml("#1e293b"), 
+                ForeColor = Styles.TextPrimary, 
                 Dock = DockStyle.Left, 
                 AutoSize = true 
             };
@@ -246,7 +246,7 @@ namespace RentalSystemUI.Forms
             _contentPanel = new System.Windows.Forms.Panel 
             { 
                 Dock = DockStyle.Fill, 
-                BackColor = ColorTranslator.FromHtml("#f6f7f8"), 
+                BackColor = Styles.Page, 
                 Padding = new Padding(24) 
             };
             mainArea.Controls.Add(_contentPanel);
@@ -357,7 +357,7 @@ namespace RentalSystemUI.Forms
             System.Windows.Forms.Panel btnPanel = new System.Windows.Forms.Panel
             {
                 Width = 208,
-                Height = 45,
+                Height = 44,
                 Margin = new Padding(0, 0, 0, 4),
                 BackColor = Color.Transparent,
                 Cursor = Cursors.Hand
@@ -384,7 +384,7 @@ namespace RentalSystemUI.Forms
             {
                 Text = text,
                 Font = new Font("Segoe UI", 10, FontStyle.Regular),
-                ForeColor = ColorTranslator.FromHtml("#475569"),
+                ForeColor = Styles.TextPrimary,
                 AutoSize = true,
                 Location = new Point(44, 11), 
                 BackColor = Color.Transparent
@@ -395,9 +395,9 @@ namespace RentalSystemUI.Forms
             pb.Click += clickHandler;
             lbl.Click += clickHandler;
 
-            btnPanel.MouseEnter += (s, e) => btnPanel.BackColor = ColorTranslator.FromHtml("#f1f5f9");
+            btnPanel.MouseEnter += (s, e) => btnPanel.BackColor = Styles.Page;
             btnPanel.MouseLeave += (s, e) => btnPanel.BackColor = Color.Transparent;
-            lbl.MouseEnter += (s, e) => btnPanel.BackColor = ColorTranslator.FromHtml("#f1f5f9");
+            lbl.MouseEnter += (s, e) => btnPanel.BackColor = Styles.Page;
             lbl.MouseLeave += (s, e) => btnPanel.BackColor = Color.Transparent;
 
             btnPanel.Controls.Add(lbl);

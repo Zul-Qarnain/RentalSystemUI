@@ -16,7 +16,7 @@ namespace RentalSystemUI.Forms.DashboardSections
 
         public RefundList()
         {
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
             Padding = new Padding(20);
 
             _flow = new FlowLayoutPanel
@@ -63,13 +63,13 @@ namespace RentalSystemUI.Forms.DashboardSections
                 Radius = 12,
                 Shadow = 4,
                 Margin = new Padding(0, 0, 0, 20),
-                BackColor = Color.White
+                BackColor = Styles.Surface
             };
 
             // Left Side Info
             var lblTitle = new AntdUI.Label { Text = req.PropertyTitle, Font = Styles.Bold, ForeColor = Styles.DarkBlue, Location = new Point(25, 20), AutoSize = true };
             var lblTenant = new AntdUI.Label { Text = "Tenant: " + req.TenantName, ForeColor = Styles.TextGray, Location = new Point(25, 55), AutoSize = true };
-            var lblReason = new AntdUI.Label { Text = "Reason: " + req.Reason, ForeColor = Styles.TextGray, Location = new Point(25, 85), AutoSize = true, Font = new Font("Segoe UI", 9, FontStyle.Italic) };
+            var lblReason = new AntdUI.Label { Text = "Reason: " + req.Reason, ForeColor = Styles.TextGray, Location = new Point(25, 85), AutoSize = true, Font = Styles.Normal };
             
             // Right Side Actions
             // Fixed positions to ensure visibility and alignment
@@ -83,7 +83,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 ForeColor = Styles.GreenTxt,
                 Location = new Point(550, 80),
                 Size = new Size(120, 45),
-                Radius = 6
+                Radius = 8
             };
             btnApprove.Click += (s, e) =>
             {
@@ -100,7 +100,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 Type = TTypeMini.Default,
                 Location = new Point(690, 80),
                 Size = new Size(100, 45),
-                Radius = 6
+                Radius = 8
             };
             btnReject.Click += (s, e) =>
             {

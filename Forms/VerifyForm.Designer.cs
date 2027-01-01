@@ -36,22 +36,21 @@
             // 
             // txtInput
             // 
-            this.txtInput.Location = new System.Drawing.Point(25, 70);
+            this.txtInput.Location = new System.Drawing.Point(20, 68);
             this.txtInput.Name = "txtInput";
             this.txtInput.PlaceholderText = "Enter details...";
-            this.txtInput.Radius = 6;
-            this.txtInput.Size = new System.Drawing.Size(330, 45);
+            this.txtInput.Radius = 8;
+            this.txtInput.Size = new System.Drawing.Size(340, 44);
             this.txtInput.TabIndex = 1;
             // 
             // btnConfirm
             // 
-            this.btnConfirm.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(37)))), ((int)(((byte)(99)))), ((int)(((byte)(235)))));
             this.btnConfirm.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
             this.btnConfirm.ForeColor = System.Drawing.Color.White;
-            this.btnConfirm.Location = new System.Drawing.Point(195, 170);
+            this.btnConfirm.Location = new System.Drawing.Point(200, 152);
             this.btnConfirm.Name = "btnConfirm";
-            this.btnConfirm.Radius = 6;
-            this.btnConfirm.Size = new System.Drawing.Size(160, 45);
+            this.btnConfirm.Radius = 8;
+            this.btnConfirm.Size = new System.Drawing.Size(160, 44);
             this.btnConfirm.TabIndex = 2;
             this.btnConfirm.Text = "Confirm";
             this.btnConfirm.Type = AntdUI.TTypeMini.Primary;
@@ -61,10 +60,10 @@
             // 
             this.btnCancel.Font = new System.Drawing.Font("Segoe UI", 10F);
             this.btnCancel.ForeColor = System.Drawing.Color.Gray;
-            this.btnCancel.Location = new System.Drawing.Point(25, 170);
+            this.btnCancel.Location = new System.Drawing.Point(20, 152);
             this.btnCancel.Name = "btnCancel";
-            this.btnCancel.Radius = 6;
-            this.btnCancel.Size = new System.Drawing.Size(120, 45);
+            this.btnCancel.Radius = 8;
+            this.btnCancel.Size = new System.Drawing.Size(120, 44);
             this.btnCancel.TabIndex = 3;
             this.btnCancel.Text = "Cancel";
             this.btnCancel.Type = AntdUI.TTypeMini.Default;
@@ -74,19 +73,19 @@
             // 
             this.lblTimer.AutoSize = true;
             this.lblTimer.Font = new System.Drawing.Font("Segoe UI", 9F);
-            this.lblTimer.ForeColor = System.Drawing.Color.Red;
-            this.lblTimer.Location = new System.Drawing.Point(25, 125);
+            this.lblTimer.ForeColor = RentalSystemUI.Styles.TextSecondary;
+            this.lblTimer.Location = new System.Drawing.Point(20, 124);
             this.lblTimer.Name = "lblTimer";
             this.lblTimer.Size = new System.Drawing.Size(125, 20);
             this.lblTimer.TabIndex = 4;
-            this.lblTimer.Text = "Resend in: 00:60";
+            this.lblTimer.Text = "Resend in: 01:00";
             // 
             // linkResend
             // 
             this.linkResend.AutoSize = true;
             this.linkResend.Enabled = false;
             this.linkResend.Font = new System.Drawing.Font("Segoe UI", 9F, System.Drawing.FontStyle.Bold);
-            this.linkResend.Location = new System.Drawing.Point(260, 125);
+            this.linkResend.Location = new System.Drawing.Point(259, 124);
             this.linkResend.Name = "linkResend";
             this.linkResend.Size = new System.Drawing.Size(101, 20);
             this.linkResend.TabIndex = 5;
@@ -104,7 +103,7 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.White;
-            this.ClientSize = new System.Drawing.Size(380, 240);
+            this.ClientSize = new System.Drawing.Size(380, 212);
             this.Controls.Add(this.linkResend);
             this.Controls.Add(this.lblTimer);
             this.Controls.Add(this.btnCancel);

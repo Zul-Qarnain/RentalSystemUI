@@ -42,10 +42,10 @@ namespace RentalSystemUI.Forms.DashboardSections
             { 
                 Width = 1000, 
                 Height = 160, 
-                Radius = 15, 
-                Shadow = 5, 
+                Radius = Styles.RadiusCard, 
+                Shadow = 8, 
                 Margin = new Padding(0, 0, 0, 20), 
-                BackColor = Color.White 
+                BackColor = Styles.Surface 
             };
 
             string stars = new string('★', r.Rating) + new string('☆', 5 - r.Rating);
@@ -60,14 +60,14 @@ namespace RentalSystemUI.Forms.DashboardSections
                  Location = new Point(20, 60), 
                  Size = new Size(card.Width - 40, 50), 
                  ForeColor = Styles.TextGray, 
-                 Font = new Font("Segoe UI", 10, FontStyle.Italic), 
+                 Font = Styles.SubHeader, 
                  AutoEllipsis = true,
                  Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
             };
 
             if (r.IsResolved)
             {
-                AntdUI.Button badge = new AntdUI.Button { Text = "RESOLVED", Type = TTypeMini.Default, ForeColor = Styles.GreenTxt, BackColor = Styles.GreenBg, Location = new Point(20, 115), Size = new Size(100, 30), BorderWidth = 0, Radius = 6, Font = Styles.Bold };
+                AntdUI.Button badge = new AntdUI.Button { Text = "Resolved", Type = TTypeMini.Default, ForeColor = Styles.GreenTxt, BackColor = Styles.GreenBg, Location = new Point(20, 115), Size = new Size(100, 30), BorderWidth = 0, Radius = 8, Font = Styles.Bold };
                 card.Controls.Add(badge);
 
                 if (!string.IsNullOrEmpty(r.Reply))
@@ -79,7 +79,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                         Location = new Point(20, 155), 
                         Size = new Size(card.Width - 40, 50),
                         ForeColor = Styles.Blue,
-                        Font = new Font("Segoe UI", 9, FontStyle.Regular),
+                        Font = Styles.Normal,
                         AutoEllipsis = true,
                          Anchor = AnchorStyles.Top | AnchorStyles.Left | AnchorStyles.Right
                     };
