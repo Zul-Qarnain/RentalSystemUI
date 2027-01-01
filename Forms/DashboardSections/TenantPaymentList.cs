@@ -21,8 +21,8 @@ namespace RentalSystemUI.Forms.DashboardSections
         {
             _tenantId = tenantId;
 
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
-            Padding = new Padding(10);
+            BackColor = Styles.Page;
+            Padding = new Padding(12);
 
             _lblSummary.AutoSize = true;
             _lblSummary.Font = new Font("Segoe UI", 12, FontStyle.Bold);
@@ -65,7 +65,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                     _flow.Controls.Add(CreateUnpaidBookingCard(b));
                 }
 
-                _flow.Controls.Add(new System.Windows.Forms.Panel { Height = 10, Width = 10 });
+                _flow.Controls.Add(new System.Windows.Forms.Panel { Height = 12, Width = 12 });
             }
 
             // 2) Payments summary + history
@@ -91,7 +91,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 Font = Styles.CardTitle,
                 ForeColor = Styles.TextGray,
                 AutoSize = true,
-                Margin = new Padding(0, 10, 0, 8)
+                Margin = new Padding(0, 12, 0, 8)
             });
 
             foreach (var p in payments.OrderByDescending(x => x.PaymentDate))
@@ -106,13 +106,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 Height = 120,
                 Width = 1000,
-                Radius = 15,
-                Shadow = 5,
-                Margin = new Padding(0, 0, 0, 15),
-                BackColor = Color.White
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
+                Margin = new Padding(0, 0, 0, 16),
+                BackColor = Styles.Surface
             };
 
-            var stripe = new System.Windows.Forms.Panel { Dock = DockStyle.Left, Width = 8, BackColor = Styles.OrangeBg };
+            var stripe = new System.Windows.Forms.Panel { Dock = DockStyle.Left, Width = 8, BackColor = Styles.Warning };
             card.Controls.Add(stripe);
 
             var lblTitle = new AntdUI.Label
@@ -174,13 +174,13 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 Height = 100,
                 Width = 1000,
-                Radius = 15,
-                Shadow = 5,
-                Margin = new Padding(0, 0, 0, 15),
-                BackColor = Color.White
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
+                Margin = new Padding(0, 0, 0, 16),
+                BackColor = Styles.Surface
             };
 
-            Color stripeColor = p.Status == "Verified" ? Styles.GreenBg : Styles.RedBg;
+            Color stripeColor = p.Status == "Verified" ? Styles.Success : Styles.Error;
             var stripe = new System.Windows.Forms.Panel { Dock = DockStyle.Left, Width = 8, BackColor = stripeColor };
             card.Controls.Add(stripe);
 
@@ -214,12 +214,12 @@ namespace RentalSystemUI.Forms.DashboardSections
 
             AntdUI.Button badge = new AntdUI.Button
             {
-                Text = (p.Status ?? "").ToUpperInvariant(),
-                BackColor = stripeColor,
-                ForeColor = (p.Status == "Verified" ? Styles.GreenTxt : Styles.RedTxt),
+                Text = p.Status ?? "",
+                BackColor = (p.Status == "Verified" ? Styles.SuccessBg : Styles.ErrorBg),
+                ForeColor = (p.Status == "Verified" ? Styles.SuccessText : Styles.ErrorText),
                 Location = new Point(card.Width - 180, 35),
                 Size = new Size(150, 30),
-                Radius = 6,
+                Radius = 8,
                 Type = TTypeMini.Default,
                 BorderWidth = 0,
                 Anchor = AnchorStyles.Right | AnchorStyles.Top,

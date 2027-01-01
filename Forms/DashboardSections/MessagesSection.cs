@@ -26,7 +26,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             _userId = userId > 0 ? userId : (AppSession.CurrentUser?.UserID ?? 0);
             _userType = AppSession.CurrentUser?.UserType ?? "Tenant";
 
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
             FormBorderStyle = FormBorderStyle.None;
             Dock = DockStyle.Fill;
 
@@ -71,7 +71,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 FlowDirection = FlowDirection.TopDown,
                 WrapContents = false,
                 AutoScroll = true,
-                Padding = new Padding(10)
+                Padding = new Padding(12)
             };
 
             // Reviews tab content
@@ -81,7 +81,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 FlowDirection = FlowDirection.TopDown,
                 WrapContents = false,
                 AutoScroll = true,
-                Padding = new Padding(10)
+                Padding = new Padding(12)
             };
 
             // Create tab pages
@@ -115,12 +115,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             var hint = new AntdUI.Label
             {
                 Text = _userType == "Tenant" 
-                    ? "💡 You can only message homeowners of properties you have rented."
-                    : "💡 You can reply to messages from tenants who have rented your properties.",
+                    ? "You can only message homeowners of properties you have rented."
+                    : "You can reply to messages from tenants who have rented your properties.",
                 ForeColor = Styles.TextGray,
-                Font = new Font("Segoe UI", 9, FontStyle.Italic),
+                Font = Styles.Normal,
                 AutoSize = true,
-                Margin = new Padding(0, 0, 0, 15)
+                Margin = new Padding(0, 0, 0, 16)
             };
             _flowConversations.Controls.Add(hint);
 
@@ -133,7 +133,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                     Type = TTypeMini.Primary,
                     Size = new Size(150, 40),
                     Radius = 8,
-                    Margin = new Padding(0, 0, 0, 15)
+                    Margin = new Padding(0, 0, 0, 16)
                 };
                 btnNewConversation.Click += OnNewConversationClick;
                 _flowConversations.Controls.Add(btnNewConversation);
@@ -165,11 +165,11 @@ namespace RentalSystemUI.Forms.DashboardSections
             var card = new AntdUI.Panel
             {
                 Width = 1050,
-                Height = 90,
+                Height = 92,
                 Radius = 12,
                 Shadow = 3,
-                BackColor = Color.White,
-                Margin = new Padding(0, 0, 0, 10),
+                BackColor = Styles.Surface,
+                Margin = new Padding(0, 0, 0, 12),
                 Cursor = Cursors.Hand
             };
 
@@ -179,7 +179,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 card.Controls.Add(new System.Windows.Forms.Panel
                 {
                     Dock = DockStyle.Left,
-                    Width = 5,
+                    Width = 8,
                     BackColor = Styles.Blue
                 });
             }
@@ -302,11 +302,11 @@ namespace RentalSystemUI.Forms.DashboardSections
             // Hint
             _flowReviews.Controls.Add(new AntdUI.Label
             {
-                Text = "💡 You can only review properties you have booked before.",
+                Text = "You can only review properties you have booked before.",
                 ForeColor = Styles.TextGray,
-                Font = new Font("Segoe UI", 9, FontStyle.Italic),
+                Font = Styles.Normal,
                 AutoSize = true,
-                Margin = new Padding(0, 0, 0, 15)
+                Margin = new Padding(0, 0, 0, 16)
             });
 
             // Get bookable properties for review
@@ -324,7 +324,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                     Font = Styles.CardTitle,
                     ForeColor = Styles.DarkBlue,
                     AutoSize = true,
-                    Margin = new Padding(0, 10, 0, 10)
+                    Margin = new Padding(0, 12, 0, 12)
                 });
 
                 foreach (var review in existingReviews)
@@ -349,7 +349,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                     Font = Styles.CardTitle,
                     ForeColor = Styles.DarkBlue,
                     AutoSize = true,
-                    Margin = new Padding(0, 20, 0, 10)
+                    Margin = new Padding(0, 20, 0, 12)
                 });
 
                 foreach (var rental in reviewable)
@@ -362,7 +362,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 _flowReviews.Controls.Add(new AntdUI.Label
                 {
-                    Text = "No reviews yet. Book a property to leave a review!",
+                    Text = "No reviews yet. Book a property to leave a review.",
                     ForeColor = Styles.TextGray,
                     Font = Styles.SubHeader,
                     AutoSize = true,
@@ -379,8 +379,8 @@ namespace RentalSystemUI.Forms.DashboardSections
                 Height = 100,
                 Radius = 12,
                 Shadow = 3,
-                BackColor = Color.White,
-                Margin = new Padding(0, 0, 0, 10)
+                BackColor = Styles.Surface,
+                Margin = new Padding(0, 0, 0, 12)
             };
 
             string stars = new string('★', review.Rating) + new string('☆', 5 - review.Rating);
@@ -433,7 +433,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 Ghost = true,
                 Size = new Size(60, 30),
                 Location = new Point(card.Width - 90, 45),
-                Radius = 6,
+                Radius = 8,
                 Anchor = AnchorStyles.Top | AnchorStyles.Right
             };
             btnEdit.Click += (s, e) =>
@@ -460,7 +460,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 {
                     Text = $"Landlord Reply: {review.Reply}",
                     ForeColor = Styles.Blue,
-                    Font = new Font("Segoe UI", 9, FontStyle.Regular),
+                    Font = Styles.Normal,
                     Location = new Point(20, 100),
                     Size = new Size(card.Width - 40, 50),
                     AutoEllipsis = true
@@ -479,8 +479,8 @@ namespace RentalSystemUI.Forms.DashboardSections
                 Height = 80,
                 Radius = 12,
                 Shadow = 3,
-                BackColor = Color.White,
-                Margin = new Padding(0, 0, 0, 10)
+                BackColor = Styles.Surface,
+                Margin = new Padding(0, 0, 0, 12)
             };
 
             var lblTitle = new AntdUI.Label
@@ -564,11 +564,11 @@ namespace RentalSystemUI.Forms.DashboardSections
             var card = new AntdUI.Panel
             {
                 Width = 1050,
-                Height = 130,
+                Height = 132,
                 Radius = 12,
                 Shadow = 3,
-                BackColor = Color.White,
-                Margin = new Padding(0, 0, 0, 10)
+                BackColor = Styles.Surface,
+                Margin = new Padding(0, 0, 0, 12)
             };
 
             string stars = new string('★', review.Rating) + new string('☆', 5 - review.Rating);
@@ -605,7 +605,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             var lblComment = new AntdUI.Label
             {
                 Text = review.Comment ?? "",
-                Font = new Font("Segoe UI", 10, FontStyle.Italic),
+                Font = Styles.SubHeader,
                 ForeColor = Styles.TextGray,
                 Location = new Point(20, 55),
                 MaximumSize = new Size(900, 40),
@@ -661,7 +661,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
             MinimizeBox = false;
-            BackColor = Color.White;
+            BackColor = Styles.Surface;
 
             var lblTitle = new System.Windows.Forms.Label
             {
@@ -735,7 +735,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             Text = $"Chat with {otherUserName}";
             Size = new Size(600, 550);
             StartPosition = FormStartPosition.CenterParent;
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
 
             var lblHeader = new AntdUI.Label
             {
@@ -753,8 +753,8 @@ namespace RentalSystemUI.Forms.DashboardSections
                 FlowDirection = FlowDirection.TopDown,
                 WrapContents = false,
                 AutoScroll = true,
-                BackColor = Color.White,
-                Padding = new Padding(10)
+                BackColor = Styles.Surface,
+                Padding = new Padding(12)
             };
 
             _txtMessage = new AntdUI.Input
@@ -813,11 +813,11 @@ namespace RentalSystemUI.Forms.DashboardSections
                 // Show empty state message
                 _flowMessages.Controls.Add(new AntdUI.Label
                 {
-                    Text = "No messages yet. Start the conversation!",
+                    Text = "No messages yet. Start the conversation.",
                     ForeColor = Styles.TextGray,
                     Font = Styles.SubHeader,
                     AutoSize = true,
-                    Margin = new Padding(10, 20, 0, 0)
+                    Margin = new Padding(12, 20, 0, 0)
                 });
             }
         }
@@ -828,12 +828,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 Width = 520,
                 Height = 60,
-                Margin = new Padding(0, 5, 0, 5)
+                Margin = new Padding(0, 4, 0, 4)
             };
 
             var bubble = new AntdUI.Panel
             {
-                BackColor = isMe ? Styles.Blue : Color.White,
+                BackColor = isMe ? Styles.Blue : Styles.Surface,
                 Radius = 12,
                 Shadow = 2,
                 Size = new Size(Math.Min(400, msg.Content.Length * 8 + 40), 45),
@@ -913,7 +913,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             Text = _reviewId.HasValue ? "Edit Review" : "Write a Review";
             Size = new Size(500, 400);
             StartPosition = FormStartPosition.CenterParent;
-            BackColor = Color.White;
+            BackColor = Styles.Surface;
             FormBorderStyle = FormBorderStyle.FixedDialog;
             MaximizeBox = false;
 

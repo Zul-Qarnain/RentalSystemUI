@@ -38,15 +38,15 @@ namespace RentalSystemUI.Forms.DashboardSections
             this.header.FlowDirection = System.Windows.Forms.FlowDirection.LeftToRight;
             this.header.Location = new System.Drawing.Point(0, 0);
             this.header.Name = "header";
-            this.header.Padding = new System.Windows.Forms.Padding(20, 25, 0, 0);
+            this.header.Padding = new System.Windows.Forms.Padding(20, 24, 0, 0);
             this.header.Size = new System.Drawing.Size(1200, 80);
             this.header.TabIndex = 0;
             // 
             // lblTitle
             // 
             this.lblTitle.AutoSize = true;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(67)))), ((int)(((byte)(24)))), ((int)(((byte)(255)))));
+            this.lblTitle.Font = Styles.Header;
+            this.lblTitle.ForeColor = Styles.Blue;
             this.lblTitle.Location = new System.Drawing.Point(23, 25);
             this.lblTitle.Margin = new System.Windows.Forms.Padding(0, 0, 40, 0);
             this.lblTitle.Name = "lblTitle";
@@ -56,11 +56,11 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // btnAll
             // 
-            this.btnAll.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(67)))), ((int)(((byte)(24)))), ((int)(((byte)(255)))));
+            this.btnAll.BackColor = Styles.Blue;
             this.btnAll.ForeColor = System.Drawing.Color.White;
             this.btnAll.Location = new System.Drawing.Point(308, 28);
             this.btnAll.Name = "btnAll";
-            this.btnAll.Radius = 15;
+            this.btnAll.Radius = Styles.RadiusControl;
             this.btnAll.Size = new System.Drawing.Size(120, 36);
             this.btnAll.TabIndex = 1;
             this.btnAll.Text = "All";
@@ -68,12 +68,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // btnPending
             // 
-            this.btnPending.BackColor = System.Drawing.Color.White;
+            this.btnPending.BackColor = Styles.Surface;
             this.btnPending.BorderWidth = 0F;
-            this.btnPending.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(163)))), ((int)(((byte)(174)))), ((int)(((byte)(208)))));
+            this.btnPending.ForeColor = Styles.TextGray;
             this.btnPending.Location = new System.Drawing.Point(434, 28);
             this.btnPending.Name = "btnPending";
-            this.btnPending.Radius = 15;
+            this.btnPending.Radius = Styles.RadiusControl;
             this.btnPending.Size = new System.Drawing.Size(100, 36);
             this.btnPending.TabIndex = 2;
             this.btnPending.Text = "Pending";
@@ -81,12 +81,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // btnApproved
             // 
-            this.btnApproved.BackColor = System.Drawing.Color.White;
+            this.btnApproved.BackColor = Styles.Surface;
             this.btnApproved.BorderWidth = 0F;
-            this.btnApproved.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(163)))), ((int)(((byte)(174)))), ((int)(((byte)(208)))));
+            this.btnApproved.ForeColor = Styles.TextGray;
             this.btnApproved.Location = new System.Drawing.Point(540, 28);
             this.btnApproved.Name = "btnApproved";
-            this.btnApproved.Radius = 15;
+            this.btnApproved.Radius = Styles.RadiusControl;
             this.btnApproved.Size = new System.Drawing.Size(110, 36);
             this.btnApproved.TabIndex = 3;
             this.btnApproved.Text = "Approved";
@@ -94,12 +94,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             // btnRejected
             // 
-            this.btnRejected.BackColor = System.Drawing.Color.White;
+            this.btnRejected.BackColor = Styles.Surface;
             this.btnRejected.BorderWidth = 0F;
-            this.btnRejected.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(163)))), ((int)(((byte)(174)))), ((int)(((byte)(208)))));
+            this.btnRejected.ForeColor = Styles.TextGray;
             this.btnRejected.Location = new System.Drawing.Point(656, 28);
             this.btnRejected.Name = "btnRejected";
-            this.btnRejected.Radius = 15;
+            this.btnRejected.Radius = Styles.RadiusControl;
             this.btnRejected.Size = new System.Drawing.Size(110, 36);
             this.btnRejected.TabIndex = 4;
             this.btnRejected.Text = "Rejected";
@@ -112,7 +112,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             this._flow.FlowDirection = System.Windows.Forms.FlowDirection.TopDown;
             this._flow.Location = new System.Drawing.Point(0, 80);
             this._flow.Name = "_flow";
-            this._flow.Padding = new System.Windows.Forms.Padding(20, 10, 20, 20);
+            this._flow.Padding = new System.Windows.Forms.Padding(20, 12, 20, 20);
             this._flow.Size = new System.Drawing.Size(1200, 720);
             this._flow.TabIndex = 1;
             this._flow.WrapContents = false;
@@ -121,7 +121,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(247)))), ((int)(((byte)(254)))));
+            this.BackColor = Styles.Page;
             this.ClientSize = new System.Drawing.Size(1200, 800);
             this.Controls.Add(this._flow);
             this.Controls.Add(this.header);

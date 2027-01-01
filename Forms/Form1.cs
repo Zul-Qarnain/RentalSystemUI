@@ -60,8 +60,8 @@ namespace RentalSystemUI.Forms
 
                 // Adjust positions
                 if (lblMain != null) lblMain.Location = new Point(36, 220);
-                if (lblBlue != null) lblBlue.Location = new Point(36, 265);
-                if (lblSub != null) lblSub.Location = new Point(36, 330);
+                if (lblBlue != null) lblBlue.Location = new Point(36, 280);
+                if (lblSub != null) lblSub.Location = new Point(36, 344);
             }
         }
 

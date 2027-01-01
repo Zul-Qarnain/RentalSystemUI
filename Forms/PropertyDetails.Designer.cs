@@ -74,7 +74,7 @@
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(10F, 25F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.White;
+            this.BackColor = Styles.Surface;
             this.ClientSize = new System.Drawing.Size(1200, 800);
             this.Controls.Add(this.pnlScroll);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.None;
@@ -91,7 +91,7 @@
             this.pnlScroll.Controls.Add(this.lblSubHeader);
             this.pnlScroll.Controls.Add(this.lblTitle);
             this.pnlScroll.Controls.Add(this.btnClose);
-            this.pnlScroll.Padding = new System.Windows.Forms.Padding(40);
+            this.pnlScroll.Padding = new System.Windows.Forms.Padding(48);
 
             // Close Button
             this.btnClose.Location = new System.Drawing.Point(1140, 10);
@@ -111,7 +111,7 @@
             // SubHeader (Location + Rating)
             this.lblSubHeader.AutoSize = true;
             this.lblSubHeader.Font = new System.Drawing.Font("Segoe UI", 10F, System.Drawing.FontStyle.Bold);
-            this.lblSubHeader.ForeColor = System.Drawing.Color.FromArgb(64, 64, 64);
+            this.lblSubHeader.ForeColor = Styles.TextSecondary;
             this.lblSubHeader.Location = new System.Drawing.Point(45, 80);
             this.lblSubHeader.Name = "lblSubHeader";
             this.lblSubHeader.Text = "★ 4.98 (124 reviews)  •  San Francisco, CA";
@@ -213,10 +213,10 @@
             // 
             this.cardBooking.Location = new System.Drawing.Point(720, 0); // Positioned to right
             this.cardBooking.Size = new System.Drawing.Size(380, 450);
-            this.cardBooking.Shadow = 15;
+            this.cardBooking.Shadow = 8;
             this.cardBooking.ShadowColor = System.Drawing.Color.FromArgb(30, 0, 0, 0);
-            this.cardBooking.Radius = 12;
-            this.cardBooking.BackColor = System.Drawing.Color.White;
+            this.cardBooking.Radius = Styles.RadiusCard;
+            this.cardBooking.BackColor = Styles.Surface;
 
             // Add Controls to Booking Card
             this.cardBooking.Controls.Add(this.lblTotalValue);
@@ -258,7 +258,7 @@
             this.btnBook.Text = "Book Now";
             this.btnBook.Type = AntdUI.TTypeMini.Primary;
             this.btnBook.BackActive = System.Drawing.Color.FromArgb(227, 28, 95); // Airbnb Pink/Red
-            this.btnBook.Radius = 8;
+            this.btnBook.Radius = Styles.RadiusControl;
             this.btnBook.Location = new System.Drawing.Point(25, 190);
             this.btnBook.Size = new System.Drawing.Size(330, 50);
             this.btnBook.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
@@ -268,7 +268,7 @@
             this.lblBreakdown.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
             this.lblBreakdown.Location = new System.Drawing.Point(25, 250);
             this.lblBreakdown.Size = new System.Drawing.Size(330, 20);
-            this.lblBreakdown.ForeColor = System.Drawing.Color.Gray;
+            this.lblBreakdown.ForeColor = Styles.TextSecondary;
 
             // Total
             this.lblTotal.Text = "Total";

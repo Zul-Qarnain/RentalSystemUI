@@ -19,8 +19,8 @@ namespace RentalSystemUI.Forms.DashboardSections
         {
             _tenantId = tenantId;
 
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
-            Padding = new Padding(10);
+            BackColor = Styles.Page;
+            Padding = new Padding(12);
 
             _flow.Dock = DockStyle.Fill;
             _flow.FlowDirection = FlowDirection.TopDown;
@@ -41,7 +41,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 _flow.Controls.Add(new AntdUI.Label
                 {
-                    Text = "No active rentals. Book a property to see it here!",
+                    Text = "No active rentals. Book a property to see it here.",
                     AutoSize = true,
                     ForeColor = Styles.TextGray,
                     Font = Styles.SubHeader
@@ -60,16 +60,16 @@ namespace RentalSystemUI.Forms.DashboardSections
             var card = new AntdUI.Panel
             {
                 Width = 1100,
-                Height = 130,
-                Radius = 15,
-                Shadow = 5,
-                Margin = new Padding(0, 0, 0, 15),
-                BackColor = Color.White
+                Height = 132,
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
+                Margin = new Padding(0, 0, 0, 16),
+                BackColor = Styles.Surface
             };
 
             // Left stripe
-            var stripeColor = r.Status == "Accepted" ? Styles.GreenBg : Styles.OrangeBg;
-            if (r.Status == "Cancelled" || r.Status == "Rejected") stripeColor = Styles.RedBg;
+            var stripeColor = r.Status == "Accepted" ? Styles.Success : Styles.Warning;
+            if (r.Status == "Cancelled" || r.Status == "Rejected") stripeColor = Styles.Error;
             card.Controls.Add(new System.Windows.Forms.Panel { Dock = DockStyle.Left, Width = 8, BackColor = stripeColor });
 
             // Title
@@ -104,14 +104,18 @@ namespace RentalSystemUI.Forms.DashboardSections
                 AutoSize = true
             };
 
+            var badgeBg = r.Status == "Accepted" ? Styles.SuccessBg : Styles.WarningBg;
+            var badgeFg = r.Status == "Accepted" ? Styles.SuccessText : Styles.WarningText;
+            if (r.Status == "Cancelled" || r.Status == "Rejected") { badgeBg = Styles.ErrorBg; badgeFg = Styles.ErrorText; }
+
             var badge = new AntdUI.Button
             {
-                Text = r.Status.ToUpperInvariant(),
-                BackColor = stripeColor,
-                ForeColor = Styles.DarkBlue,
+                Text = r.Status,
+                BackColor = badgeBg,
+                ForeColor = badgeFg,
                 Location = new Point(card.Width - 190, 20),
                 Size = new Size(160, 30),
-                Radius = 6,
+                Radius = 8,
                 Type = TTypeMini.Default,
                 BorderWidth = 0,
                 Anchor = AnchorStyles.Top | AnchorStyles.Right,

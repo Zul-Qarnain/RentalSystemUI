@@ -51,14 +51,14 @@ namespace RentalSystemUI.Forms.DashboardSections
                 if (active)
                 {
                     b.Type = TTypeMini.Primary;
-                    b.BackColor = Color.FromArgb(67, 24, 255);
+                    b.BackColor = Styles.Blue;
                     b.ForeColor = Color.White;
                 }
                 else
                 {
                     b.Type = TTypeMini.Default;
-                    b.BackColor = Color.White;
-                    b.ForeColor = Color.FromArgb(163, 174, 208);
+                    b.BackColor = Styles.Surface;
+                    b.ForeColor = Styles.TextGray;
                 }
             }
 
@@ -97,7 +97,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 if (req.PropertyTitle != lastProp)
                 {
-                    AntdUI.Label propHeader = new AntdUI.Label { Text = "🏢 " + req.PropertyTitle, Font = Styles.CardTitle, ForeColor = Styles.TextGray, Width = 800, Height = 40, Margin = new Padding(0, 20, 0, 5) };
+                    AntdUI.Label propHeader = new AntdUI.Label { Text = req.PropertyTitle, Font = Styles.CardTitle, ForeColor = Styles.TextGray, Width = 800, Height = 40, Margin = new Padding(0, 20, 0, 4) };
                     _flow.Controls.Add(propHeader);
                     lastProp = req.PropertyTitle;
                 }
@@ -111,10 +111,10 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 Width = 1000,
                 Height = 140,
-                Radius = 15,
-                Shadow = 5,
-                Margin = new Padding(0, 0, 0, 15),
-                BackColor = Color.White
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
+                Margin = new Padding(0, 0, 0, 16),
+                BackColor = Styles.Surface
             };
 
             AntdUI.Avatar avatar = new AntdUI.Avatar { Text = req.TenantName?.Substring(0, 1) ?? "?", Size = new Size(50, 50), Location = new Point(20, 20), BackColor = Styles.LightBlue, ForeColor = Styles.Blue };
@@ -126,8 +126,6 @@ namespace RentalSystemUI.Forms.DashboardSections
 
             if (!string.Equals(req.Status, "Pending", StringComparison.OrdinalIgnoreCase))
             {
-                var statusUpper = (req.Status ?? "").ToUpperInvariant();
-
                 Color bg = Styles.RedBg;
                 Color fg = Styles.RedTxt;
                 if (string.Equals(req.Status, "Approved", StringComparison.OrdinalIgnoreCase)) { bg = Styles.GreenBg; fg = Styles.GreenTxt; }
@@ -135,14 +133,14 @@ namespace RentalSystemUI.Forms.DashboardSections
 
                 AntdUI.Button statusBadge = new AntdUI.Button
                 {
-                    Text = statusUpper,
+                    Text = req.Status ?? "",
                     Type = TTypeMini.Default,
                     BackColor = bg,
                     ForeColor = fg,
                     BorderWidth = 0,
                     Location = new Point(card.Width - 160, 20),
                     Size = new Size(130, 30),
-                    Radius = 6,
+                    Radius = 8,
                     Anchor = AnchorStyles.Top | AnchorStyles.Right,
                     Font = Styles.Bold
                 };
@@ -154,7 +152,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 AntdUI.Button btnAccept = new AntdUI.Button { Text = "Approve", Type = TTypeMini.Primary, BackColor = Styles.Blue, ForeColor = Color.White, Location = new Point(card.Width - 340, 80), Size = new Size(150, 40), Radius = 8, Anchor = AnchorStyles.Top | AnchorStyles.Right };
                 btnAccept.Click += (s, e) => { _service.ApproveBooking(req.BookingID); LoadRequests(); };
 
-                AntdUI.Button btnReject = new AntdUI.Button { Text = "Reject", Type = TTypeMini.Default, BackColor = Color.White, BorderWidth = 1, ForeColor = Styles.TextGray, Location = new Point(card.Width - 170, 80), Size = new Size(130, 40), Radius = 8, Anchor = AnchorStyles.Top | AnchorStyles.Right };
+                AntdUI.Button btnReject = new AntdUI.Button { Text = "Reject", Type = TTypeMini.Default, BackColor = Styles.Surface, BorderWidth = 1, ForeColor = Styles.TextGray, Location = new Point(card.Width - 170, 80), Size = new Size(130, 40), Radius = 8, Anchor = AnchorStyles.Top | AnchorStyles.Right };
                 btnReject.Click += (s, e) => { _service.RejectBooking(req.BookingID); LoadRequests(); };
 
                 card.Controls.Add(btnReject);
@@ -166,7 +164,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                 {
                     Text = "Remove Tenant",
                     Type = TTypeMini.Default,
-                    BackColor = Color.White,
+                    BackColor = Styles.Surface,
                     BorderWidth = 1,
                     ForeColor = Styles.OrangeTxt,
                     Location = new Point(card.Width - 220, 80),

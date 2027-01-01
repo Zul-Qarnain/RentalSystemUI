@@ -21,13 +21,13 @@ namespace RentalSystemUI.Forms.DashboardSections
         {
             _tenantId = tenantId;
 
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
 
             _flow.Dock = DockStyle.Fill;
             _flow.FlowDirection = FlowDirection.TopDown;
             _flow.WrapContents = false;
             _flow.AutoScroll = true;
-            _flow.Padding = new Padding(0, 0, 0, 10);
+            _flow.Padding = new Padding(0, 0, 0, 12);
 
             Controls.Add(_flow);
 
@@ -48,11 +48,11 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 _flow.Controls.Add(new AntdUI.Label
                 {
-                    Text = "No bookings yet. Start by browsing homes!",
+                    Text = "No bookings yet. Start by browsing homes.",
                     AutoSize = true,
                     ForeColor = Styles.TextGray,
                     Font = Styles.SubHeader,
-                    Margin = new Padding(0, 0, 0, 10)
+                    Margin = new Padding(0, 0, 0, 12)
                 });
                 return;
             }
@@ -67,20 +67,20 @@ namespace RentalSystemUI.Forms.DashboardSections
         {
             AntdUI.Panel card = new AntdUI.Panel
             {
-                Height = 130,
+                Height = 132,
                 Width = 1000,
-                Radius = 15,
-                Shadow = 5,
-                Margin = new Padding(0, 0, 0, 15),
-                BackColor = Color.White
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
+                Margin = new Padding(0, 0, 0, 16),
+                BackColor = Styles.Surface
             };
 
             var status = (b.Status ?? "Pending").Trim();
             Color stripeColor = status switch
             {
-                "Approved" => Styles.GreenBg,
-                "Rejected" => Styles.RedBg,
-                _ => Styles.OrangeBg
+                "Approved" => Styles.Success,
+                "Rejected" => Styles.Error,
+                _ => Styles.Warning
             };
 
             card.Controls.Add(new System.Windows.Forms.Panel { Dock = DockStyle.Left, Width = 8, BackColor = stripeColor });
@@ -96,7 +96,7 @@ namespace RentalSystemUI.Forms.DashboardSections
 
             var lblDates = new AntdUI.Label
             {
-                Text = $"{b.StartDate:dd MMM yyyy} ? {b.EndDate:dd MMM yyyy}",
+                Text = $"{b.StartDate:dd MMM yyyy} → {b.EndDate:dd MMM yyyy}",
                 ForeColor = Styles.TextGray,
                 Location = new Point(30, 48),
                 AutoSize = true,
@@ -142,12 +142,12 @@ namespace RentalSystemUI.Forms.DashboardSections
                 {
                     var badge = new AntdUI.Button
                     {
-                        Text = "PAID",
+                        Text = "Paid",
                         Type = TTypeMini.Default,
                         BackColor = Styles.GreenBg,
                         ForeColor = Styles.GreenTxt,
                         BorderWidth = 0,
-                        Radius = 6,
+                        Radius = 8,
                         Size = new Size(120, 32),
                         Location = new Point(card.Width - 150, 48),
                         Anchor = AnchorStyles.Top | AnchorStyles.Right,
@@ -160,12 +160,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 var badge = new AntdUI.Button
                 {
-                    Text = "WAITING FOR APPROVAL",
+                    Text = "Waiting for approval",
                     Type = TTypeMini.Default,
                     BackColor = Styles.OrangeBg,
                     ForeColor = Styles.OrangeTxt,
                     BorderWidth = 0,
-                    Radius = 6,
+                    Radius = 8,
                     Size = new Size(220, 32),
                     Location = new Point(card.Width - 250, 48),
                     Anchor = AnchorStyles.Top | AnchorStyles.Right,
@@ -177,12 +177,12 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 var badge = new AntdUI.Button
                 {
-                    Text = "REJECTED",
+                    Text = "Rejected",
                     Type = TTypeMini.Default,
                     BackColor = Styles.RedBg,
                     ForeColor = Styles.RedTxt,
                     BorderWidth = 0,
-                    Radius = 6,
+                    Radius = 8,
                     Size = new Size(140, 32),
                     Location = new Point(card.Width - 170, 48),
                     Anchor = AnchorStyles.Top | AnchorStyles.Right,

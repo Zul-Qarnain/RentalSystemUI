@@ -25,11 +25,11 @@ namespace RentalSystemUI.Forms.DashboardSections
             // lblTitle
             // 
             this.lblTitle.Dock = System.Windows.Forms.DockStyle.Top;
-            this.lblTitle.Font = new System.Drawing.Font("Segoe UI", 24F, System.Drawing.FontStyle.Bold);
-            this.lblTitle.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(67)))), ((int)(((byte)(24)))), ((int)(((byte)(255)))));
+            this.lblTitle.Font = Styles.Header;
+            this.lblTitle.ForeColor = Styles.Blue;
             this.lblTitle.Location = new System.Drawing.Point(0, 0);
             this.lblTitle.Name = "lblTitle";
-            this.lblTitle.Padding = new System.Windows.Forms.Padding(20, 25, 0, 0);
+            this.lblTitle.Padding = new System.Windows.Forms.Padding(20, 24, 0, 0);
             this.lblTitle.Size = new System.Drawing.Size(1200, 80);
             this.lblTitle.TabIndex = 0;
             this.lblTitle.Text = "Tenant Reviews";
@@ -50,7 +50,7 @@ namespace RentalSystemUI.Forms.DashboardSections
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(244)))), ((int)(((byte)(247)))), ((int)(((byte)(254)))));
+            this.BackColor = Styles.Page;
             this.ClientSize = new System.Drawing.Size(1200, 800);
             this.Controls.Add(this._flow);
             this.Controls.Add(this.lblTitle);

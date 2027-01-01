@@ -17,13 +17,13 @@ namespace RentalSystemUI.Forms.DashboardSections
         {
             _userId = userId;
 
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
 
             _flow.Dock = DockStyle.Fill;
             _flow.FlowDirection = FlowDirection.TopDown;
             _flow.WrapContents = false;
             _flow.AutoScroll = true;
-            _flow.Padding = new Padding(0, 0, 0, 10);
+            _flow.Padding = new Padding(0, 0, 0, 12);
 
             Controls.Add(_flow);
 
@@ -45,7 +45,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                     AutoSize = true,
                     ForeColor = Styles.TextGray,
                     Font = Styles.SubHeader,
-                    Margin = new Padding(0, 0, 0, 10)
+                    Margin = new Padding(0, 0, 0, 12)
                 });
                 return;
             }
@@ -60,12 +60,12 @@ namespace RentalSystemUI.Forms.DashboardSections
         {
             AntdUI.Panel card = new AntdUI.Panel
             {
-                Height = 110,
+                Height = 112,
                 Width = 1000,
                 Radius = 14,
                 Shadow = 4,
                 Margin = new Padding(0, 0, 0, 12),
-                BackColor = Color.White
+                BackColor = Styles.Surface
             };
 
             var lblTitle = new AntdUI.Label

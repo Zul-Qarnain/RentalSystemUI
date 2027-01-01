@@ -59,7 +59,7 @@
             // 
             // pnlTopBar
             // 
-            pnlTopBar.BackColor = Color.White;
+            pnlTopBar.BackColor = Styles.Surface;
             pnlTopBar.Controls.Add(lblLogo);
             // Right-side utility icons removed for a clean minimal header
             pnlTopBar.Dock = DockStyle.Top;
@@ -84,7 +84,7 @@
             // pnlSidebar
             // 
             pnlSidebar.AutoScroll = true;
-            pnlSidebar.BackColor = Color.White;
+            pnlSidebar.BackColor = Styles.Surface;
             pnlSidebar.Controls.Add(inputSqFt);
             pnlSidebar.Controls.Add(lblSqFt);
             pnlSidebar.Controls.Add(selKitchen);
@@ -108,7 +108,7 @@
             pnlSidebar.Dock = DockStyle.Left;
             pnlSidebar.Location = new Point(0, 80);
             pnlSidebar.Name = "pnlSidebar";
-            pnlSidebar.Padding = new Padding(30, 20, 20, 50);
+            pnlSidebar.Padding = new Padding(32, 24, 24, 48);
             pnlSidebar.Size = new Size(320, 870);
             pnlSidebar.TabIndex = 1;
             // 
@@ -263,7 +263,7 @@
             // lblRentValue
             // 
             lblRentValue.AutoSize = true;
-            lblRentValue.ForeColor = Color.Gray;
+            lblRentValue.ForeColor = Styles.TextSecondary;
             lblRentValue.Location = new Point(30, 140);
             lblRentValue.Name = "lblRentValue";
             lblRentValue.Size = new Size(266, 25);
@@ -284,7 +284,7 @@
             // 
             btnResetFilters.AutoSize = true;
             btnResetFilters.Cursor = Cursors.Hand;
-            btnResetFilters.ForeColor = Color.Red;
+            btnResetFilters.ForeColor = Styles.Error;
             btnResetFilters.Location = new Point(220, 38);
             btnResetFilters.Name = "btnResetFilters";
             btnResetFilters.Size = new Size(79, 25);
@@ -303,7 +303,7 @@
             // 
             // pnlMainContent
             // 
-            pnlMainContent.BackColor = Color.FromArgb(248, 248, 248);
+            pnlMainContent.BackColor = Styles.Page;
             pnlMainContent.Controls.Add(flowListings);
             pnlMainContent.Controls.Add(pnlSearchHeader);
             pnlMainContent.Dock = DockStyle.Fill;
@@ -318,13 +318,13 @@
             flowListings.Dock = DockStyle.Fill;
             flowListings.Location = new Point(0, 160);
             flowListings.Name = "flowListings";
-            flowListings.Padding = new Padding(10);
+            flowListings.Padding = new Padding(8);
             flowListings.Size = new Size(1080, 710);
             flowListings.TabIndex = 0;
             // 
             // pnlSearchHeader
             // 
-            pnlSearchHeader.BackColor = Color.FromArgb(248, 248, 248);
+            pnlSearchHeader.BackColor = Styles.Page;
             pnlSearchHeader.Controls.Add(lblResultCount);
             pnlSearchHeader.Controls.Add(btnFilterMore);
             pnlSearchHeader.Controls.Add(btnFilterAmenities);
@@ -351,7 +351,7 @@
             // 
             // btnFilterMore
             // 
-            btnFilterMore.Location = new Point(470, 85);
+            btnFilterMore.Location = new Point(470, 88);
             btnFilterMore.Name = "btnFilterMore";
             btnFilterMore.Radius = 20;
             btnFilterMore.Size = new Size(120, 35);
@@ -360,39 +360,39 @@
             // 
             // btnFilterAmenities
             // 
-            btnFilterAmenities.BackColor = Color.Black;
-            btnFilterAmenities.ForeColor = Color.White;
-            btnFilterAmenities.Location = new Point(320, 85);
+            btnFilterAmenities.BackColor = Styles.TextPrimary;
+            btnFilterAmenities.ForeColor = Styles.Surface;
+            btnFilterAmenities.Location = new Point(320, 88);
             btnFilterAmenities.Name = "btnFilterAmenities";
             btnFilterAmenities.Radius = 20;
             btnFilterAmenities.Size = new Size(140, 35);
             btnFilterAmenities.TabIndex = 2;
-            btnFilterAmenities.Text = "Any Amenities x";
+            btnFilterAmenities.Text = "Any Amenities";
             // 
             // btnFilterBeds
             // 
-            btnFilterBeds.Location = new Point(150, 85);
+            btnFilterBeds.Location = new Point(150, 88);
             btnFilterBeds.Name = "btnFilterBeds";
             btnFilterBeds.Radius = 20;
             btnFilterBeds.Size = new Size(160, 35);
             btnFilterBeds.TabIndex = 3;
-            btnFilterBeds.Text = "Bedrooms v";
+            btnFilterBeds.Text = "Bedrooms";
             // 
             // btnFilterHomeType
             // 
-            btnFilterHomeType.Location = new Point(20, 85);
+            btnFilterHomeType.Location = new Point(20, 88);
             btnFilterHomeType.Name = "btnFilterHomeType";
             btnFilterHomeType.Radius = 20;
             btnFilterHomeType.Size = new Size(120, 35);
             btnFilterHomeType.TabIndex = 4;
-            btnFilterHomeType.Text = "Home Type v";
+            btnFilterHomeType.Text = "Home Type";
             // 
             // btnSearch
             // 
             btnSearch.BackActive = Color.FromArgb(255, 90, 31);
-            btnSearch.Location = new Point(630, 20);
+            btnSearch.Location = new Point(630, 24);
             btnSearch.Name = "btnSearch";
-            btnSearch.Radius = 8;
+            btnSearch.Radius = Styles.RadiusControl;
             btnSearch.Size = new Size(100, 50);
             btnSearch.TabIndex = 5;
             btnSearch.Text = "Search";
@@ -400,10 +400,10 @@
             // 
             // txtSearch
             // 
-            txtSearch.Location = new Point(20, 20);
+            txtSearch.Location = new Point(20, 24);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Search by City, Zip, or Address...";
-            txtSearch.Radius = 8;
+            txtSearch.Radius = Styles.RadiusControl;
             txtSearch.Size = new Size(600, 50);
             txtSearch.TabIndex = 6;
             // 
@@ -418,7 +418,7 @@
             // 
             // RentAllSearch
             // 
-            BackColor = Color.White;
+            BackColor = Styles.Surface;
             ClientSize = new Size(1400, 950);
             Controls.Add(pnlDetailsHost);
             Controls.Add(pnlMainContent);

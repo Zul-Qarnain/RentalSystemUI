@@ -1,136 +1,126 @@
-# 🏢 Rental Management System (RentalSystemUI)
+# RentalSystemUI
 
-![.NET](https://img.shields.io/badge/.NET-8.0-purple)
+A desktop rental management system built with C#, .NET 8 Windows Forms, and AntdUI. It provides role-based access for tenants, landlords, and administrators, backed by SQL Server.
+
+![.NET 8](https://img.shields.io/badge/.NET-8.0-purple)
 ![Platform](https://img.shields.io/badge/Platform-Windows-blue)
 ![License](https://img.shields.io/badge/License-MIT-green)
-![Status](https://img.shields.io/badge/Status-In%20Development-orange)
 
-A modern, high-performance desktop application for property management built with **C# Windows Forms** and **AntdUI**.
-This project features a clean, flat architecture with role-based authentication for **Landlords** and **Tenants**.
-
----
-
-## 🎥 Project Demonstration
-
-Click the image below to watch the full video demonstration of the Rental Management System in action!
+## Demo video
 
 [![Rental System UI Demo](https://img.youtube.com/vi/HIJnsWYAU9U/maxresdefault.jpg)](https://www.youtube.com/watch?v=HIJnsWYAU9U)
 
----
+## Project report
 
-## 📚 Project Documentation
+For a detailed breakdown of the system architecture, features, and methodology, see the [full project report](https://docs.google.com/document/d/1RLHymf69oI8pkkPEMiH5z1ez5_wfVrDeeSP5ldxhtD4/edit?usp=sharing).
 
-For a detailed breakdown of the system architecture, features, and methodology, check out the official project report:  
-**[👉 View the Full Project Report Here](https://docs.google.com/document/d/1RLHymf69oI8pkkPEMiH5z1ez5_wfVrDeeSP5ldxhtD4/edit?usp=sharing)**
-
----
-
-## 📸 Screenshots
+## Screenshots
 
 <p align="center">
-  <img src="Assets/signin.png" alt="Login Screen" width="45%">
-  <img src="Assets/signup.png" alt="Signup Screen" width="45%">
+  <img src="Assets/signin.png" alt="Login screen" width="45%">
+  <img src="Assets/signup.png" alt="Signup screen" width="45%">
 </p>
 
----
+## Features
 
-## ✨ Key Features
+- Role-based accounts: tenants, landlords, and super admins, with separate sign-up flows and email OTP verification
+- Property management: landlords can add listings; tenants can search, browse, and view property details
+- Booking requests: tenants submit rental requests; landlords review and respond
+- Payments and refunds: in-app payment flow (SSLCommerz sandbox supported) with payment and refund lists for both roles
+- Messaging between users, notifications, and property reviews
+- Admin dashboard for managing users and transactions
+- Settings per user, and an AI chatbot assistant (powered by Groq)
+- Modern UI built with AntdUI
 
-* 🎨 **Modern UI/UX** — Built using **AntdUI** for smooth animations, rounded corners, and flat design
-* 🔐 **Role-Based Access** — Separate Sign-Up flows for **Tenants** and **Landlords**
-* 🔄 **Seamless Navigation** — Single-window panel switching (no popup clutter)
-* 📱 **Phone & Email Validation** — Robust input validation
-* 💾 **Database Ready** — Uses `Microsoft.Data.SqlClient`
-* ✨ **Visual Polish** — Transparent overlays, background images, draggable window
+## Tech stack
 
----
+- Language: C#
+- Framework: .NET 8 (Windows Forms, `net8.0-windows10.0.18362.0`)
+- UI library: [AntdUI](https://antdui.com/) 2.2.6
+- Database: SQL Server via Microsoft.Data.SqlClient 6.1.3
+- Configuration: DotNetEnv 3.1.1 (`.env` file)
+- Email: Resend 0.2.1 (OTP verification emails)
+- Password hashing: BCrypt.Net-Next 4.0.3
+- JSON: Newtonsoft.Json 13.0.4
 
-## 🛠️ Tech Stack
-
-* **Language:** C#
-* **Framework:** .NET 8.0 (Windows Forms)
-* **UI Library:** [AntdUI](https://antdui.com/)
-* **Database:** Microsoft SQL Server
-* **IDE:** Visual Studio 2022
-
----
-
-## 🚀 Getting Started
+## Getting started
 
 ### Prerequisites
 
-* Visual Studio 2022 (with **.NET Desktop Development** workload)
-* .NET 8.0 SDK
+- Windows 10 (version 1904 or later) or Windows 11 — the app targets `net8.0-windows10.0.18362.0`
+- Visual Studio 2022 with the .NET desktop development workload
+- .NET 8 SDK
+- SQL Server (required — the app creates its database and tables automatically on first run)
 
----
-
-### 1️⃣ Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone [https://github.com/Zul-Qarnain/RentalSystemUI.git](https://github.com/Zul-Qarnain/RentalSystemUI.git)
+git clone https://github.com/Zul-Qarnain/RentalSystemUI.git
 cd RentalSystemUI
 ```
 
----
+### 2. Restore NuGet packages
 
-### 2️⃣ Open in Visual Studio
+Open `RentalSystemUI.sln` in Visual Studio and restore packages, or from a terminal:
 
-Double-click the **`RentalSystemUI.sln`** file.
-
----
-
-### 3️⃣ Install Dependencies (Important)
-
-#### Using NuGet UI
-
-1. Go to **Tools → NuGet Package Manager → Manage NuGet Packages for Solution**
-2. Click **Restore**, or install manually:
-
-| Package Name             | Version | Purpose                 |
-| ------------------------ | ------- | ----------------------- |
-| AntdUI                   | Latest  | Modern UI Components    |
-| Microsoft.Data.SqlClient | Latest  | SQL Server Connectivity |
-
-#### Using Package Manager Console
-
-```powershell
-Install-Package AntdUI
-Install-Package Microsoft.Data.SqlClient
+```bash
+dotnet restore
 ```
 
----
+### 3. Configure environment variables
 
-### 4️⃣ Database Setup (Optional / Future)
+The app reads configuration from a `.env` file in the project root (it is copied to the output directory automatically). Create `.env` with at least:
 
-* Install SQL Server
-* Update connection string in:
+```env
+DB_CONNECTION_STRING=Server=localhost;Database=RentalSystemDB;Trusted_Connection=True;TrustServerCertificate=True;
+```
 
-  * `App.config`
-  * or `Controllers/DatabaseHelper.cs` (Coming soon)
+Optional variables:
 
----
+```env
+RESEND_API_KEY=...            # email OTP verification
+GROQ_API_KEY=...              # AI chatbot
+SSLCOMMERZ_STORE_ID=...       # payment gateway (defaults to sandbox "testbox")
+SSLCOMMERZ_STORE_PASSWORD=...
+SSLCOMMERZ_API_URL=...
+```
 
-### 5️⃣ Run the Application
+On startup the app connects using `DB_CONNECTION_STRING`, creates the database if it does not exist, and ensures all tables are present. SQL scripts for manual setup also live in `db/` (`create_table.sql`, `seed_admin.sql`, etc.).
 
-Press **F5** or click **Start** ▶️ in Visual Studio.
+### 4. Run the application
 
----
+Press F5 in Visual Studio, or from a terminal on Windows:
 
-## 📂 Project Structure
+```bash
+dotnet run
+```
+
+The app starts at the login form.
+
+## Project structure
 
 ```text
 RentalSystemUI/
-├── Assets/          # Images, Icons
-├── Classes/         # Data Models (User.cs, Property.cs)
-├── Controllers/     # Business Logic & DB Helpers
-├── Forms/           # UI Screens
-├── Program.cs       # Application Entry
+├── Assets/                      # Images, icons, chatbot system prompt
+├── Controllers/                 # DatabaseHelper, EmailHelper (OTP email)
+├── Data/                        # SQL Server access: Database, DatabaseInitializer, repositories
+├── Forms/                       # UI screens (login, dashboards, property, payment, chatbot)
+│   ├── DashboardSections/       # Tenant/landlord dashboard panels
+│   └── AdminDashboardSections/  # Admin panels (users, transactions)
+├── Helpers/
+│   └── Styles.cs                # Central design tokens (palette, type scale, spacing, radii)
+├── Models/                      # Data models (User, Property, Booking, Payment, Review, ...)
+├── Services/                    # Business logic (auth, properties, messages, AI, ...)
+├── db/                          # SQL scripts for manual database setup
+├── Program.cs                   # Application entry point
 └── RentalSystemUI.sln
 ```
 
----
+## Design tokens
 
-## 🤝 Contributing
+Colors, fonts, spacing (4px grid), and corner radii are centralized in `Helpers/Styles.cs`. Forms should reference these tokens instead of hardcoded values.
+
+## Contributing
 
 1. Fork the project
 2. Create a feature branch
@@ -143,23 +133,21 @@ RentalSystemUI/
    ```bash
    git commit -m "Add AmazingFeature"
    ```
-4. Push branch
+4. Push the branch
 
    ```bash
    git push origin feature/AmazingFeature
    ```
-5. Open a Pull Request
+5. Open a pull request
 
----
+Good first issues for new contributors: [#11](https://github.com/Zul-Qarnain/RentalSystemUI/issues/11), [#12](https://github.com/Zul-Qarnain/RentalSystemUI/issues/12), [#13](https://github.com/Zul-Qarnain/RentalSystemUI/issues/13), [#14](https://github.com/Zul-Qarnain/RentalSystemUI/issues/14), [#15](https://github.com/Zul-Qarnain/RentalSystemUI/issues/15), [#16](https://github.com/Zul-Qarnain/RentalSystemUI/issues/16).
 
-## 📄 License
+## License
 
-This project is licensed under the **MIT License** — see the `LICENSE` file.
+This project is licensed under the MIT License — see the `LICENSE` file.
 
----
+## Development team
 
-### 👨‍💻 Development Team
-
-* **Lead & Main Developer:** [Mohammad Shihab Hossain](https://github.com/Zul-Qarnain)
-* **Contributor:** [Sanjihan Jaman Shuchi](https://github.com/shuchi171)
-* **Contributor:** [MD.Naimul Haque Tashin](https://github.com/Tashin90)
+- Lead & main developer: [Mohammad Shihab Hossain](https://github.com/Zul-Qarnain)
+- Contributor: [Sanjihan Jaman Shuchi](https://github.com/shuchi171)
+- Contributor: [MD.Naimul Haque Tashin](https://github.com/Tashin90)

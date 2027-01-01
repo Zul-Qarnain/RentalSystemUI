@@ -43,10 +43,10 @@ namespace RentalSystemUI.Forms.DashboardSections
             string occupancyDisplay = $"{stats.OccupancyPercent}%";
             
             // Create stat cards with real data
-            statsFlow.Controls.Add(CreateStatCard("Total Earnings", earningsDisplay, "All Time", Styles.Blue, "dollar"));
-            statsFlow.Controls.Add(CreateStatCard("Properties", propsDisplay, "Active", Styles.OrangeBg, "home"));
-            statsFlow.Controls.Add(CreateStatCard("Bookings", requestsDisplay, stats.PendingReqs == 1 ? "Pending" : "Pending", Styles.RedBg, "message"));
-            statsFlow.Controls.Add(CreateStatCard("Occupancy", occupancyDisplay, $"{stats.ApprovedTenants} Tenants", Styles.GreenBg, "user"));
+            statsFlow.Controls.Add(CreateStatCard("Total Earnings", earningsDisplay, "All Time", Styles.LightBlue, Styles.Accent, "dollar"));
+            statsFlow.Controls.Add(CreateStatCard("Properties", propsDisplay, "Active", Styles.WarningBg, Styles.WarningText, "home"));
+            statsFlow.Controls.Add(CreateStatCard("Bookings", requestsDisplay, stats.PendingReqs == 1 ? "Pending request" : "Pending requests", Styles.ErrorBg, Styles.ErrorText, "message"));
+            statsFlow.Controls.Add(CreateStatCard("Occupancy", occupancyDisplay, $"{stats.ApprovedTenants} Tenants", Styles.SuccessBg, Styles.SuccessText, "user"));
         }
 
         private PropertyService _propertyService = new PropertyService();
@@ -79,7 +79,7 @@ namespace RentalSystemUI.Forms.DashboardSections
                         Font = Styles.Normal
                     };
                     panelProps.Controls.Add(lbl);
-                    y += 30;
+                    y += 32;
                 }
                 
                 if (props.Count > 8)
@@ -116,31 +116,31 @@ namespace RentalSystemUI.Forms.DashboardSections
                         Font = Styles.Normal
                     };
                     panelReqs.Controls.Add(lbl);
-                    y += 30;
+                    y += 32;
                 }
             }
             
             splitLayout.Controls.Add(panelReqs, 1, 0);
         }
-        private AntdUI.Panel CreateStatCard(string title, string value, string badge, Color iconBg, string icon)
+        private AntdUI.Panel CreateStatCard(string title, string value, string badge, Color iconBg, Color iconFg, string icon)
         {
             AntdUI.Panel card = new AntdUI.Panel
             {
                 Size = new Size(260, 110),
                 BackColor = Color.White,
-                Radius = 15,
-                Shadow = 5,
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
                 Margin = new Padding(0, 0, 20, 0)
             };
 
             AntdUI.Button ico = new AntdUI.Button
             {
                 IconSvg = icon,
-                Location = new Point(15, 25),
+                Location = new Point(16, 24),
                 Size = new Size(50, 50),
                 Radius = 25,
-                BackColor = iconBg, 
-                ForeColor = Styles.Blue, 
+                BackColor = iconBg,
+                ForeColor = iconFg,
                 Type = TTypeMini.Default,
                 BorderWidth = 0
             };
@@ -161,9 +161,9 @@ namespace RentalSystemUI.Forms.DashboardSections
             {
                 Dock = DockStyle.Fill,
                 BackColor = Color.White,
-                Radius = 15,
-                Shadow = 6,
-                Margin = new Padding(10)
+                Radius = Styles.RadiusCard,
+                Shadow = 8,
+                Margin = new Padding(8)
             };
             
             AntdUI.Label lbl = new AntdUI.Label { Text = title, Font = Styles.CardTitle, ForeColor = Styles.DarkBlue, Location = new Point(20, 20), AutoSize = true };

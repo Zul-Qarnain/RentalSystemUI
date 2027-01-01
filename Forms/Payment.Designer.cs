@@ -49,7 +49,7 @@
             // 
             // pnlBackground
             // 
-            pnlBackground.BackColor = Color.FromArgb(248, 249, 250);
+            pnlBackground.BackColor = Styles.Page;
             pnlBackground.Controls.Add(cardDetails);
             pnlBackground.Controls.Add(cardSummary);
             pnlBackground.Controls.Add(lblSubHeader);
@@ -63,7 +63,7 @@
             // 
             // cardDetails
             // 
-            cardDetails.Back = Color.White;
+            cardDetails.Back = Styles.Surface;
             cardDetails.Controls.Add(btnCancel);
             cardDetails.Controls.Add(btnConfirm);
             cardDetails.Controls.Add(inputTrxId);
@@ -75,22 +75,22 @@
             cardDetails.Controls.Add(btnMobileBanking);
             cardDetails.Controls.Add(btnEpay);
             cardDetails.Controls.Add(lblPayMethod);
-            cardDetails.Location = new Point(470, 230);
+            cardDetails.Location = new Point(472, 232);
             cardDetails.Name = "cardDetails";
-            cardDetails.Radius = 12;
-            cardDetails.Shadow = 10;
+            cardDetails.Radius = Styles.RadiusCard;
+            cardDetails.Shadow = 8;
             cardDetails.Size = new Size(550, 500);
             cardDetails.TabIndex = 0;
             // 
             // btnCancel
             // 
-            btnCancel.BackColor = Color.White;
+            btnCancel.BackColor = Styles.Surface;
             btnCancel.BorderWidth = 1F;
             btnCancel.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnCancel.ForeColor = Color.FromArgb(100, 116, 139);
+            btnCancel.ForeColor = Styles.TextSecondary;
             btnCancel.Location = new Point(30, 430);
             btnCancel.Name = "btnCancel";
-            btnCancel.Radius = 10;
+            btnCancel.Radius = Styles.RadiusControl;
             btnCancel.Size = new Size(150, 50);
             btnCancel.TabIndex = 10;
             btnCancel.Text = "Cancel";
@@ -98,12 +98,12 @@
             // 
             // btnConfirm
             // 
-            btnConfirm.DefaultBack = Color.FromArgb(22, 119, 255);
+            btnConfirm.DefaultBack = Styles.Accent;
             btnConfirm.Font = new Font("Segoe UI", 11F, FontStyle.Bold);
-            btnConfirm.ForeColor = Color.White;
+            btnConfirm.ForeColor = Styles.Surface;
             btnConfirm.Location = new Point(200, 430);
             btnConfirm.Name = "btnConfirm";
-            btnConfirm.Radius = 10;
+            btnConfirm.Radius = Styles.RadiusControl;
             btnConfirm.Size = new Size(320, 50);
             btnConfirm.TabIndex = 9;
             btnConfirm.Text = "Confirm Payment";
@@ -113,7 +113,7 @@
             // 
             inputTrxId.Location = new Point(30, 355);
             inputTrxId.Name = "inputTrxId";
-            inputTrxId.Radius = 8;
+            inputTrxId.Radius = Styles.RadiusControl;
             inputTrxId.Size = new Size(490, 45);
             inputTrxId.TabIndex = 8;
             // 
@@ -121,7 +121,7 @@
             // 
             inputSenderPhone.Location = new Point(30, 275);
             inputSenderPhone.Name = "inputSenderPhone";
-            inputSenderPhone.Radius = 8;
+            inputSenderPhone.Radius = Styles.RadiusControl;
             inputSenderPhone.Size = new Size(490, 45);
             inputSenderPhone.TabIndex = 7;
             // 
@@ -137,7 +137,7 @@
             // lblTrx
             // 
             lblTrx.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblTrx.ForeColor = Color.FromArgb(15, 23, 42);
+            lblTrx.ForeColor = Styles.TextPrimary;
             lblTrx.Location = new Point(30, 330);
             lblTrx.Name = "lblTrx";
             lblTrx.Size = new Size(490, 25);
@@ -147,7 +147,7 @@
             // lblSender
             // 
             lblSender.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblSender.ForeColor = Color.FromArgb(15, 23, 42);
+            lblSender.ForeColor = Styles.TextPrimary;
             lblSender.Location = new Point(30, 250);
             lblSender.Name = "lblSender";
             lblSender.Size = new Size(490, 25);
@@ -157,7 +157,7 @@
             // lblSelectMethod
             // 
             lblSelectMethod.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblSelectMethod.ForeColor = Color.FromArgb(15, 23, 42);
+            lblSelectMethod.ForeColor = Styles.TextPrimary;
             lblSelectMethod.Location = new Point(30, 175);
             lblSelectMethod.Name = "lblSelectMethod";
             lblSelectMethod.Size = new Size(490, 25);
@@ -166,11 +166,11 @@
             // 
             // btnMobileBanking
             // 
-            btnMobileBanking.BackColor = Color.FromArgb(22, 119, 255);
-            btnMobileBanking.ForeColor = Color.White;
+            btnMobileBanking.BackColor = Styles.Accent;
+            btnMobileBanking.ForeColor = Styles.Surface;
             btnMobileBanking.Location = new Point(180, 95);
             btnMobileBanking.Name = "btnMobileBanking";
-            btnMobileBanking.Radius = 10;
+            btnMobileBanking.Radius = Styles.RadiusControl;
             btnMobileBanking.Size = new Size(340, 55);
             btnMobileBanking.TabIndex = 2;
             btnMobileBanking.Text = "Mobile Banking";
@@ -178,12 +178,12 @@
             // 
             // btnEpay
             // 
-            btnEpay.BackColor = Color.FromArgb(248, 250, 252);
+            btnEpay.BackColor = Styles.Page;
             btnEpay.Enabled = true;
-            btnEpay.ForeColor = Color.FromArgb(22, 119, 255);
+            btnEpay.ForeColor = Styles.Accent;
             btnEpay.Location = new Point(30, 95);
             btnEpay.Name = "btnEpay";
-            btnEpay.Radius = 10;
+            btnEpay.Radius = Styles.RadiusControl;
             btnEpay.Size = new Size(140, 55);
             btnEpay.TabIndex = 1;
             btnEpay.Text = "SSLCommerz";
@@ -192,7 +192,7 @@
             // lblPayMethod
             // 
             lblPayMethod.Font = new Font("Segoe UI", 12F, FontStyle.Bold);
-            lblPayMethod.ForeColor = Color.FromArgb(15, 23, 42);
+            lblPayMethod.ForeColor = Styles.TextPrimary;
             lblPayMethod.Location = new Point(30, 30);
             lblPayMethod.Name = "lblPayMethod";
             lblPayMethod.Size = new Size(490, 30);
@@ -201,23 +201,23 @@
             // 
             // cardSummary
             // 
-            cardSummary.Back = Color.White;
+            cardSummary.Back = Styles.Surface;
             cardSummary.Controls.Add(lblOwnerPhone);
             cardSummary.Controls.Add(lblTotal);
             cardSummary.Controls.Add(lblDuration);
             cardSummary.Controls.Add(lblMonthlyRent);
             cardSummary.Controls.Add(lblPropertyTitle);
-            cardSummary.Location = new Point(60, 230);
+            cardSummary.Location = new Point(64, 232);
             cardSummary.Name = "cardSummary";
-            cardSummary.Radius = 12;
-            cardSummary.Shadow = 10;
+            cardSummary.Radius = Styles.RadiusCard;
+            cardSummary.Shadow = 8;
             cardSummary.Size = new Size(380, 500);
             cardSummary.TabIndex = 1;
             // 
             // lblOwnerPhone
             // 
             lblOwnerPhone.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
-            lblOwnerPhone.ForeColor = Color.FromArgb(22, 119, 255);
+            lblOwnerPhone.ForeColor = Styles.Accent;
             lblOwnerPhone.Location = new Point(20, 215);
             lblOwnerPhone.Name = "lblOwnerPhone";
             lblOwnerPhone.Size = new Size(340, 60);
@@ -227,7 +227,7 @@
             // lblTotal
             // 
             lblTotal.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
-            lblTotal.ForeColor = Color.FromArgb(22, 119, 255);
+            lblTotal.ForeColor = Styles.Accent;
             lblTotal.Location = new Point(20, 320);
             lblTotal.Name = "lblTotal";
             lblTotal.Size = new Size(340, 40);
@@ -236,7 +236,7 @@
             // 
             // lblDuration
             // 
-            lblDuration.ForeColor = Color.FromArgb(100, 116, 139);
+            lblDuration.ForeColor = Styles.TextSecondary;
             lblDuration.Location = new Point(20, 175);
             lblDuration.Name = "lblDuration";
             lblDuration.Size = new Size(340, 25);
@@ -245,7 +245,7 @@
             // 
             // lblMonthlyRent
             // 
-            lblMonthlyRent.ForeColor = Color.FromArgb(100, 116, 139);
+            lblMonthlyRent.ForeColor = Styles.TextSecondary;
             lblMonthlyRent.Location = new Point(20, 145);
             lblMonthlyRent.Name = "lblMonthlyRent";
             lblMonthlyRent.Size = new Size(340, 25);
@@ -255,7 +255,7 @@
             // lblPropertyTitle
             // 
             lblPropertyTitle.Font = new Font("Segoe UI", 13F, FontStyle.Bold);
-            lblPropertyTitle.ForeColor = Color.FromArgb(15, 23, 42);
+            lblPropertyTitle.ForeColor = Styles.TextPrimary;
             lblPropertyTitle.Location = new Point(20, 30);
             lblPropertyTitle.Name = "lblPropertyTitle";
             lblPropertyTitle.Size = new Size(340, 90);
@@ -264,7 +264,7 @@
             // 
             // lblSubHeader
             // 
-            lblSubHeader.ForeColor = Color.FromArgb(100, 116, 139);
+            lblSubHeader.ForeColor = Styles.TextSecondary;
             lblSubHeader.Location = new Point(64, 170);
             lblSubHeader.Name = "lblSubHeader";
             lblSubHeader.Size = new Size(800, 30);
@@ -282,7 +282,7 @@
             // 
             // pnlNav
             // 
-            pnlNav.BackColor = Color.White;
+            pnlNav.BackColor = Styles.Surface;
             pnlNav.Controls.Add(btnClose);
             pnlNav.Controls.Add(lblLogo);
             pnlNav.Dock = DockStyle.Top;
@@ -293,12 +293,12 @@
             // 
             // btnClose
             // 
-            btnClose.BackColor = Color.White;
+            btnClose.BackColor = Styles.Surface;
             btnClose.BorderWidth = 0F;
-            btnClose.ForeColor = Color.FromArgb(100, 116, 139);
+            btnClose.ForeColor = Styles.TextSecondary;
             btnClose.Location = new Point(1040, 16);
             btnClose.Name = "btnClose";
-            btnClose.Radius = 8;
+            btnClose.Radius = Styles.RadiusControl;
             btnClose.Size = new Size(40, 40);
             btnClose.TabIndex = 0;
             btnClose.Text = "✕";
@@ -311,7 +311,7 @@
             lblLogo.Name = "lblLogo";
             lblLogo.Size = new Size(400, 40);
             lblLogo.TabIndex = 1;
-            lblLogo.Text = "Payment";
+            lblLogo.Text = "Payment Details";
             // 
             // Payment
             // 

@@ -25,7 +25,7 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
 
         private void InitializeComponent()
         {
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
             Padding = new Padding(20);
 
             var headerWrap = new System.Windows.Forms.Panel { Dock = DockStyle.Top, Height = 115, BackColor = Color.Transparent };
@@ -33,7 +33,7 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
             var header = new AntdUI.Label
             {
                 Text = "User Management",
-                Font = new Font("Segoe UI", 24, FontStyle.Bold),
+                Font = Styles.Header,
                 Dock = DockStyle.Top,
                 Height = 60
             };
@@ -52,9 +52,9 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
             {
                 Text = "Refresh",
                 Type = TTypeMini.Primary,
-                BackColor = Color.FromArgb(22, 119, 255),
+                BackColor = Styles.Blue,
                 ForeColor = Color.White,
-                Radius = 8,
+                Radius = Styles.RadiusControl,
                 Size = new Size(120, 44),
                 Location = new Point(540, 5)
             };
@@ -94,13 +94,13 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
 
             if (_allUsers == null)
             {
-                _flow.Controls.Add(new AntdUI.Label { Text = "No users found.", AutoSize = true, ForeColor = Color.Gray });
+                _flow.Controls.Add(new AntdUI.Label { Text = "No users found.", AutoSize = true, ForeColor = Styles.TextSecondary });
                 return;
             }
 
             if (_allUsers.Rows.Count == 0)
             {
-                _flow.Controls.Add(new AntdUI.Label { Text = "No users found in database.", AutoSize = true, ForeColor = Color.Gray });
+                _flow.Controls.Add(new AntdUI.Label { Text = "No users found in database.", AutoSize = true, ForeColor = Styles.TextSecondary });
                 return;
             }
 
@@ -119,7 +119,7 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
             var list = rows.ToList();
             if (list.Count == 0)
             {
-                _flow.Controls.Add(new AntdUI.Label { Text = "No matching users.", AutoSize = true, ForeColor = Color.Gray });
+                _flow.Controls.Add(new AntdUI.Label { Text = "No matching users.", AutoSize = true, ForeColor = Styles.TextSecondary });
                 return;
             }
 
@@ -140,48 +140,48 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
 
             var panel = new AntdUI.Panel
             {
-                Size = new Size(1100, 78),
-                BackColor = Color.White,
-                ForeColor = Color.FromArgb(15, 23, 42),
-                Radius = 10,
-                Margin = new Padding(0, 0, 0, 10),
-                Padding = new Padding(15)
+                Size = new Size(1100, 80),
+                BackColor = Styles.Surface,
+                ForeColor = Styles.TextPrimary,
+                Radius = Styles.RadiusCard,
+                Margin = new Padding(0, 0, 0, 8),
+                Padding = new Padding(16)
             };
 
-            var lblId = new AntdUI.Label { Text = "#" + userId, Width = 60, Height = 22, AutoSize = false, Location = new Point(15, 28), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Color.FromArgb(2, 6, 23) };
-            var lblName = new AntdUI.Label { Text = name, Width = 220, Height = 22, AutoSize = false, Location = new Point(80, 16), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42), BackColor = Color.White };
-            var lblEmail = new AntdUI.Label { Text = email, Width = 310, Height = 20, AutoSize = false, Location = new Point(80, 42), Font = new Font("Segoe UI", 9), ForeColor = Color.FromArgb(100, 116, 139), BackColor = Color.White };
-            var lblPhone = new AntdUI.Label { Text = phone, Width = 170, Height = 20, AutoSize = false, Location = new Point(405, 42), Font = new Font("Segoe UI", 9), ForeColor = Color.FromArgb(100, 116, 139), BackColor = Color.White };
+            var lblId = new AntdUI.Label { Text = "#" + userId, Width = 60, Height = 22, AutoSize = false, Location = new Point(15, 28), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Styles.TextPrimary };
+            var lblName = new AntdUI.Label { Text = name, Width = 220, Height = 22, AutoSize = false, Location = new Point(80, 16), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Styles.TextPrimary, BackColor = Color.White };
+            var lblEmail = new AntdUI.Label { Text = email, Width = 310, Height = 20, AutoSize = false, Location = new Point(80, 42), Font = Styles.Normal, ForeColor = Styles.TextSecondary, BackColor = Color.White };
+            var lblPhone = new AntdUI.Label { Text = phone, Width = 170, Height = 20, AutoSize = false, Location = new Point(405, 42), Font = Styles.Normal, ForeColor = Styles.TextSecondary, BackColor = Color.White };
 
             var lblType = new AntdUI.Label
             {
-                Text = type.ToUpperInvariant(),
+                Text = type,
                 Width = 120,
                 Height = 22,
                 AutoSize = false,
                 Location = new Point(610, 28),
-                Font = new Font("Segoe UI", 9, FontStyle.Bold),
+                Font = Styles.Bold,
                 ForeColor = GetTypeColor(type),
                 BackColor = Color.White
             };
 
             var lblActive = new AntdUI.Label
             {
-                Text = isActive ? "ACTIVE" : "DISABLED",
+                Text = isActive ? "Active" : "Disabled",
                 Width = 110,
                 Height = 22,
                 AutoSize = false,
                 Location = new Point(740, 28),
-                Font = new Font("Segoe UI", 9, FontStyle.Bold),
-                ForeColor = isActive ? Color.FromArgb(82, 196, 26) : Color.FromArgb(255, 77, 79),
-                BackColor = Color.White
+                Font = Styles.Bold,
+                ForeColor = isActive ? Styles.SuccessText : Styles.ErrorText,
+                BackColor = isActive ? Styles.SuccessBg : Styles.ErrorBg
             };
 
             var btnDelete = new AntdUI.Button
             {
                 Text = "Delete",
                 Type = TTypeMini.Primary,
-                BackColor = Color.FromArgb(255, 77, 79),
+                BackColor = Styles.Error,
                 ForeColor = Color.White,
                 Size = new Size(90, 34),
                 Location = new Point(995, 22),
@@ -225,10 +225,10 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
         {
             switch ((type ?? string.Empty).ToLowerInvariant())
             {
-                case "superadmin": return Color.FromArgb(114, 46, 209);
-                case "landlord": return Color.FromArgb(82, 196, 26);
-                case "tenant": return Color.FromArgb(22, 119, 255);
-                default: return Color.Gray;
+                case "superadmin": return Styles.Purple;
+                case "landlord": return Styles.Success;
+                case "tenant": return Styles.Blue;
+                default: return Styles.TextMuted;
             }
         }
     }

@@ -41,12 +41,12 @@ namespace RentalSystemUI.Forms.DashboardSections
 
         private void OnSaveProfileClick(object? sender, EventArgs e)
         {
-             if (this.FindForm() is Form f) AntdUI.Message.success(f, "Profile updated!");
+             if (this.FindForm() is Form f) AntdUI.Message.success(f, "Profile updated");
         }
 
         private void OnChangePasswordClick(object? sender, EventArgs e)
         {
-             if (this.FindForm() is Form f) AntdUI.Message.success(f, "Password updated!");
+             if (this.FindForm() is Form f) AntdUI.Message.success(f, "Password updated");
         }
 
         private void avatar_Click(object sender, EventArgs e)

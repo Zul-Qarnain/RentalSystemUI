@@ -14,8 +14,8 @@ namespace RentalSystemUI.Forms
         private AntdUI.Label _lblPageTitle = null!;
         private Form? _currentPage;
 
-        private readonly Color _bgApp = ColorTranslator.FromHtml("#f6f7f8");
-        private readonly Color _accent = Color.FromArgb(22, 119, 255);
+        private readonly Color _bgApp = Styles.Page;
+        private readonly Color _accent = Styles.Blue;
 
         public AdminDashboard()
         {
@@ -38,8 +38,8 @@ namespace RentalSystemUI.Forms
             {
                 Dock = DockStyle.Left,
                 Width = 265,
-                BackColor = Color.White,
-                Padding = new Padding(0, 10, 0, 10)
+                BackColor = Styles.Surface,
+                Padding = new Padding(0, 8, 0, 8)
             };
 
             var lblLogo = new AntdUI.Label
@@ -58,7 +58,7 @@ namespace RentalSystemUI.Forms
                 Dock = DockStyle.Fill,
                 FlowDirection = FlowDirection.TopDown,
                 WrapContents = false,
-                Padding = new Padding(20, 10, 20, 10),
+                Padding = new Padding(20, 8, 20, 8),
                 AutoScroll = true
             };
 
@@ -67,7 +67,7 @@ namespace RentalSystemUI.Forms
             menuPanel.Controls.Add(CreateMenuItem("Transactions", () => NavigateTo(new AdminTransactions(), "Transaction History")));
 
             var btnLogout = CreateMenuItem("Logout", () => Logout());
-            btnLogout.ForeColor = Color.Red;
+            btnLogout.ForeColor = Styles.Error;
             menuPanel.Controls.Add(btnLogout);
 
             _sidebar.Controls.Add(menuPanel);
@@ -85,7 +85,7 @@ namespace RentalSystemUI.Forms
             {
                 Dock = DockStyle.Top,
                 Height = 72,
-                BackColor = Color.White,
+                BackColor = Styles.Surface,
                 Padding = new Padding(20, 16, 20, 16)
             };
 
@@ -132,13 +132,13 @@ namespace RentalSystemUI.Forms
             var btn = new AntdUI.Button
             {
                 Text = text,
-                Size = new Size(225, 45),
+                Size = new Size(225, Styles.RowDefault),
                 Type = TTypeMini.Default,
                 Ghost = true,
-                Margin = new Padding(0, 0, 0, 10),
+                Margin = new Padding(0, 0, 0, 8),
                 TextAlign = ContentAlignment.MiddleLeft,
-                Radius = 8,
-                Font = new Font("Segoe UI", 10)
+                Radius = Styles.RadiusControl,
+                Font = Styles.SubHeader
             };
             btn.Click += (s, e) => onClick();
             return btn;

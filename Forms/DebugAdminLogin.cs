@@ -67,7 +67,7 @@ namespace RentalSystemUI.Forms
                 }
                 catch (Exception ex)
                 {
-                    box.AppendText("ERROR: " + ex.Message);
+                    box.AppendText("Error: " + ex.Message);
                 }
             };
 
@@ -106,7 +106,7 @@ namespace RentalSystemUI.Forms
                 }
                 catch (Exception ex)
                 {
-                    box.AppendText("ERROR: " + ex.Message + "\r\n" + ex.StackTrace);
+                    box.AppendText("Error: " + ex.Message + "\r\n" + ex.StackTrace);
                 }
             };
 

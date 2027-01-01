@@ -80,8 +80,8 @@ namespace RentalSystemUI.Forms
                 {
                     Height = 28,
                     Width = 180,
-                    BackColor = Color.FromArgb(226, 232, 240),
-                    Margin = new Padding(3),
+                    BackColor = Styles.Border,
+                    Margin = new Padding(4),
                     Padding = new Padding(5, 3, 5, 3)
                 };
                 
@@ -94,7 +94,7 @@ namespace RentalSystemUI.Forms
                     Height = 22,
                     Location = new Point(5, 3),
                     Font = new Font("Segoe UI", 8),
-                    ForeColor = Color.FromArgb(51, 65, 85)
+                    ForeColor = Styles.TextSecondary
                 };
                 
                 // Remove button (X)
@@ -104,8 +104,8 @@ namespace RentalSystemUI.Forms
                     Size = new Size(22, 22),
                     Location = new Point(152, 3),
                     FlatStyle = FlatStyle.Flat,
-                    BackColor = Color.FromArgb(239, 68, 68),
-                    ForeColor = Color.White,
+                    BackColor = Styles.Error,
+                    ForeColor = Styles.Surface,
                     Font = new Font("Segoe UI", 7, FontStyle.Bold),
                     Cursor = Cursors.Hand
                 };

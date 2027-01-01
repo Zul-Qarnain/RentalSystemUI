@@ -27,7 +27,7 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
 
         private void BuildUI()
         {
-            BackColor = ColorTranslator.FromHtml("#f6f7f8");
+            BackColor = Styles.Page;
             Padding = new Padding(20);
 
             var headerWrap = new System.Windows.Forms.Panel { Dock = DockStyle.Top, Height = 80, BackColor = Color.Transparent };
@@ -35,7 +35,7 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
             var header = new AntdUI.Label
             {
                 Text = "Payment History",
-                Font = new Font("Segoe UI", 24, FontStyle.Bold),
+                Font = Styles.Header,
                 Dock = DockStyle.Fill,
                 Height = 60
             };
@@ -44,9 +44,9 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
             {
                 Text = "Refresh",
                 Type = TTypeMini.Primary,
-                BackColor = Color.FromArgb(22, 119, 255),
+                BackColor = Styles.Blue,
                 ForeColor = Color.White,
-                Radius = 8,
+                Radius = Styles.RadiusControl,
                 Size = new Size(120, 44),
                 Location = new Point(980, 18),
                 Anchor = AnchorStyles.Top | AnchorStyles.Right
@@ -81,13 +81,13 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
             }
             catch (Exception)
             {
-                _flow.Controls.Add(new AntdUI.Label { Text = "Failed to load transactions.", AutoSize = true, ForeColor = Color.Gray });
+                _flow.Controls.Add(new AntdUI.Label { Text = "Failed to load transactions.", AutoSize = true, ForeColor = Styles.TextSecondary });
                 return;
             }
 
             if (dt.Rows.Count == 0)
             {
-                _flow.Controls.Add(new AntdUI.Label { Text = "No transactions found. Make sure bookings are approved and payments are submitted.", AutoSize = true, ForeColor = Color.Gray });
+                _flow.Controls.Add(new AntdUI.Label { Text = "No transactions found. Make sure bookings are approved and payments are submitted.", AutoSize = true, ForeColor = Styles.TextSecondary });
                 return;
             }
 
@@ -114,33 +114,33 @@ namespace RentalSystemUI.Forms.AdminDashboardSections
 
             var panel = new AntdUI.Panel
             {
-                Size = new Size(1100, 90),
-                BackColor = Color.White,
-                ForeColor = Color.FromArgb(15, 23, 42),
-                Radius = 10,
-                Margin = new Padding(0, 0, 0, 10),
-                Padding = new Padding(15)
+                Size = new Size(1100, 88),
+                BackColor = Styles.Surface,
+                ForeColor = Styles.TextPrimary,
+                Radius = Styles.RadiusCard,
+                Margin = new Padding(0, 0, 0, 8),
+                Padding = new Padding(16)
             };
 
-            var lblId = new AntdUI.Label { Text = "#" + id, Width = 80, Height = 22, AutoSize = false, Location = new Point(15, 18), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42), BackColor = Color.White };
+            var lblId = new AntdUI.Label { Text = "#" + id, Width = 80, Height = 22, AutoSize = false, Location = new Point(15, 18), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Styles.TextPrimary, BackColor = Color.White };
 
-            var lblPayer = new AntdUI.Label { Text = payer, Width = 300, Height = 22, AutoSize = false, Location = new Point(100, 16), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Color.FromArgb(15, 23, 42), BackColor = Color.White };
-            var lblPayer2 = new AntdUI.Label { Text = $"{payerEmail}   {payerPhone}", Width = 340, Height = 20, AutoSize = false, Location = new Point(100, 44), Font = new Font("Segoe UI", 9), ForeColor = Color.FromArgb(100, 116, 139), BackColor = Color.White };
+            var lblPayer = new AntdUI.Label { Text = payer, Width = 300, Height = 22, AutoSize = false, Location = new Point(100, 16), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Styles.TextPrimary, BackColor = Color.White };
+            var lblPayer2 = new AntdUI.Label { Text = $"{payerEmail}   {payerPhone}", Width = 340, Height = 20, AutoSize = false, Location = new Point(100, 44), Font = Styles.Normal, ForeColor = Styles.TextSecondary, BackColor = Color.White };
 
-            var lblAmount = new AntdUI.Label { Text = "৳" + amount, Width = 160, Height = 22, AutoSize = false, Location = new Point(460, 30), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Color.FromArgb(22, 119, 255), BackColor = Color.White };
-            var lblMethod = new AntdUI.Label { Text = method.ToUpperInvariant(), Width = 120, Height = 22, AutoSize = false, Location = new Point(630, 30), Font = new Font("Segoe UI", 9), ForeColor = Color.FromArgb(15, 23, 42), BackColor = Color.White };
-            var lblDate = new AntdUI.Label { Text = date, Width = 200, Height = 22, AutoSize = false, Location = new Point(770, 30), Font = new Font("Segoe UI", 9), ForeColor = Color.FromArgb(100, 116, 139), BackColor = Color.White };
+            var lblAmount = new AntdUI.Label { Text = "৳" + amount, Width = 160, Height = 22, AutoSize = false, Location = new Point(460, 30), Font = new Font("Segoe UI", 10, FontStyle.Bold), ForeColor = Styles.Blue, BackColor = Color.White };
+            var lblMethod = new AntdUI.Label { Text = method, Width = 120, Height = 22, AutoSize = false, Location = new Point(630, 30), Font = Styles.Normal, ForeColor = Styles.TextPrimary, BackColor = Color.White };
+            var lblDate = new AntdUI.Label { Text = date, Width = 200, Height = 22, AutoSize = false, Location = new Point(770, 30), Font = Styles.Normal, ForeColor = Styles.TextSecondary, BackColor = Color.White };
 
             var ok = status.Equals("verified", StringComparison.OrdinalIgnoreCase);
             var lblStatus = new AntdUI.Label
             {
-                Text = status.ToUpperInvariant(),
+                Text = status,
                 Width = 110,
                 Location = new Point(985, 28),
-                Font = new Font("Segoe UI", 9, FontStyle.Bold),
-                ForeColor = ok ? Color.FromArgb(82, 196, 26) : Color.FromArgb(255, 77, 79),
+                Font = Styles.Bold,
+                ForeColor = ok ? Styles.SuccessText : Styles.ErrorText,
                 TextAlign = ContentAlignment.MiddleCenter,
-                BackColor = Color.White
+                BackColor = ok ? Styles.SuccessBg : Styles.ErrorBg
             };
 
             panel.Controls.Add(lblId);
