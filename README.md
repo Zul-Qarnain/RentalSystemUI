@@ -31,6 +31,14 @@ For a detailed breakdown of the system architecture, features, and methodology, 
   <img src="Assets/signin.png" alt="Login Screen" width="45%">
   <img src="Assets/signup.png" alt="Signup Screen" width="45%">
 </p>
+<p align="center">
+  <img src="Assets/dashboard.png" alt="Dashboard" width="45%">
+  <img src="Assets/properties.png" alt="Property list" width="45%">
+</p>
+<p align="center">
+  <img src="Assets/payment.png" alt="Payment screen" width="45%">
+  <img src="Assets/Message.gif" alt="Messaging screen" width="45%">
+</p>
 
 ---
 
