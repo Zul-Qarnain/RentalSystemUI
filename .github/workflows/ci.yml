@@ -1,0 +1,99 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - "feat/**"
+      - "ui/**"
+      - master
+  pull_request:
+
+env:
+  DOTNET_CLI_TELEMETRY_OPTOUT: 1
+  DOTNET_NOLOGO: 1
+
+jobs:
+  windows-winforms:
+    name: Windows - build WinForms + test
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: |
+            RentalSystemUI.csproj
+            RentalSystemUI.Core/RentalSystemUI.Core.csproj
+            RentalSystemUI.Tests/RentalSystemUI.Tests.csproj
+            RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj
+
+      - name: Restore
+        run: dotnet restore RentalSystemUI.csproj
+
+      - name: Build WinForms (Release)
+        run: dotnet build RentalSystemUI.csproj -c Release --no-restore
+
+      - name: Test
+        run: dotnet test RentalSystemUI.Tests/RentalSystemUI.Tests.csproj -c Release
+
+  core-matrix:
+    name: Core + tests (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: |
+            RentalSystemUI.csproj
+            RentalSystemUI.Core/RentalSystemUI.Core.csproj
+            RentalSystemUI.Tests/RentalSystemUI.Tests.csproj
+            RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj
+
+      - name: Restore Core + Tests
+        run: dotnet restore RentalSystemUI.CrossPlatform.sln
+
+      - name: Build Core (Release)
+        run: dotnet build RentalSystemUI.Core/RentalSystemUI.Core.csproj -c Release --no-restore
+
+      - name: Test
+        run: dotnet test RentalSystemUI.Tests/RentalSystemUI.Tests.csproj -c Release --no-restore
+
+  avalonia:
+    name: Avalonia (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+          cache: true
+          cache-dependency-path: |
+            RentalSystemUI.csproj
+            RentalSystemUI.Core/RentalSystemUI.Core.csproj
+            RentalSystemUI.Tests/RentalSystemUI.Tests.csproj
+            RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj
+
+      # Phase 2 guard: RentalSystemUI.Avalonia does not exist in phase 1, so these
+      # steps are skipped (hashFiles returns '' when nothing matches) and light up
+      # automatically once the project is added.
+      - name: Restore Avalonia
+        if: hashFiles('RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj') != ''
+        run: dotnet restore RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj
+
+      - name: Build Avalonia (Release)
+        if: hashFiles('RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj') != ''
+        run: dotnet build RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj -c Release --no-restore

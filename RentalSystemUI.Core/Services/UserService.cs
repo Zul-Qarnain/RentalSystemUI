@@ -16,7 +16,22 @@ namespace RentalSystemUI.Services
 
         public UserService()
         {
-            _connectionString = "Server=localhost;Database=RentalSystemDB;Trusted_Connection=True;TrustServerCertificate=True;Connection Timeout=1;";
+            // Load .env and read the connection string from the environment, consistent with
+            // Data/Database.cs and Controllers/DatabaseHelper.cs. There is no hardcoded fallback:
+            // if DB_CONNECTION_STRING is not configured we behave as if the database is unavailable
+            // (the existing demo-data / no-connection behaviour used when connections fail).
+            DotNetEnv.Env.Load();
+            var connString = Environment.GetEnvironmentVariable("DB_CONNECTION_STRING");
+            if (string.IsNullOrWhiteSpace(connString))
+            {
+                System.Diagnostics.Debug.WriteLine("DB_CONNECTION_STRING is not configured - UserService will use demo data.");
+                DatabaseState.MarkFailed();
+                _connectionString = string.Empty;
+            }
+            else
+            {
+                _connectionString = connString;
+            }
         }
 
         /// <summary>
@@ -151,9 +166,8 @@ namespace RentalSystemUI.Services
         public bool UpdateProfileInfo(int userId, string fullName, string email, string phone, out string error)
         {
             error = string.Empty;
-            if (string.IsNullOrWhiteSpace(fullName) || string.IsNullOrWhiteSpace(email))
+            if (!AccountValidation.TryValidateProfile(fullName, email, out error))
             {
-                error = "Name and email are required.";
                 return false;
             }
 
@@ -177,15 +191,8 @@ namespace RentalSystemUI.Services
         public bool ChangePasswordPlain(int userId, string currentPasswordPlain, string newPasswordPlain, out string error)
         {
             error = string.Empty;
-            if (string.IsNullOrWhiteSpace(currentPasswordPlain) || string.IsNullOrWhiteSpace(newPasswordPlain))
+            if (!AccountValidation.TryValidateNewPassword(currentPasswordPlain, newPasswordPlain, out error))
             {
-                error = "Please fill both current and new password.";
-                return false;
-            }
-
-            if (newPasswordPlain.Trim().Length < 6)
-            {
-                error = "New password must be at least 6 characters.";
                 return false;
             }
 

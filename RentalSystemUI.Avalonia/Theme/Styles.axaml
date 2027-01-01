@@ -1,0 +1,170 @@
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <!-- Design tokens ported from WinForms Helpers/Styles.cs (phase 1 palette). -->
+  <Styles.Resources>
+    <!-- Surfaces -->
+    <SolidColorBrush x:Key="PageBrush" Color="#f8fafc" />
+    <SolidColorBrush x:Key="SurfaceBrush" Color="#ffffff" />
+    <SolidColorBrush x:Key="BorderBrush" Color="#e2e8f0" />
+
+    <!-- Text roles -->
+    <SolidColorBrush x:Key="TextPrimaryBrush" Color="#0f172a" />
+    <SolidColorBrush x:Key="TextSecondaryBrush" Color="#64748b" />
+    <SolidColorBrush x:Key="TextMutedBrush" Color="#94a3b8" />
+
+    <!-- Accent (the one brand color) -->
+    <SolidColorBrush x:Key="AccentBrush" Color="#2563eb" />
+    <SolidColorBrush x:Key="AccentSoftBrush" Color="#dbeafe" />
+    <SolidColorBrush x:Key="OnAccentBrush" Color="#ffffff" />
+
+    <!-- Semantic status: saturated + soft badge background + badge text -->
+    <SolidColorBrush x:Key="SuccessBrush" Color="#16a34a" />
+    <SolidColorBrush x:Key="SuccessBgBrush" Color="#dcfce7" />
+    <SolidColorBrush x:Key="SuccessTextBrush" Color="#156533" />
+    <SolidColorBrush x:Key="WarningBrush" Color="#d97706" />
+    <SolidColorBrush x:Key="WarningBgBrush" Color="#fef3c7" />
+    <SolidColorBrush x:Key="WarningTextBrush" Color="#92400e" />
+    <SolidColorBrush x:Key="ErrorBrush" Color="#dc2626" />
+    <SolidColorBrush x:Key="ErrorBgBrush" Color="#fee2e2" />
+    <SolidColorBrush x:Key="ErrorTextBrush" Color="#991b1b" />
+
+    <!-- Spacing (4px grid) -->
+    <x:Double x:Key="SpaceXS">4</x:Double>
+    <x:Double x:Key="SpaceS">8</x:Double>
+    <x:Double x:Key="SpaceM">16</x:Double>
+    <x:Double x:Key="SpaceL">24</x:Double>
+    <x:Double x:Key="SpaceXL">32</x:Double>
+
+    <!-- Radii -->
+    <CornerRadius x:Key="RadiusControl">8</CornerRadius>
+    <CornerRadius x:Key="RadiusCard">12</CornerRadius>
+    <CornerRadius x:Key="RadiusPanel">14</CornerRadius>
+
+    <!-- Font: Segoe UI stack (system fallback elsewhere) -->
+    <FontFamily x:Key="AppFontFamily">Segoe UI</FontFamily>
+  </Styles.Resources>
+
+  <!-- Shared styles -->
+  <Style Selector="TextBlock">
+    <Setter Property="FontFamily" Value="{DynamicResource AppFontFamily}" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+    <Setter Property="FontSize" Value="13" />
+  </Style>
+
+  <Style Selector="TextBlock.pageTitle">
+    <Setter Property="FontSize" Value="22" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="TextBlock.sectionTitle">
+    <Setter Property="FontSize" Value="15" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="TextBlock.cardTitle">
+    <Setter Property="FontSize" Value="14" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="TextBlock.secondaryText">
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+
+  <Style Selector="TextBlock.mutedText">
+    <Setter Property="Foreground" Value="{DynamicResource TextMutedBrush}" />
+    <Setter Property="FontSize" Value="11" />
+  </Style>
+
+  <Style Selector="TextBlock.statValue">
+    <Setter Property="FontSize" Value="24" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusCard}" />
+    <Setter Property="Padding" Value="16" />
+  </Style>
+
+  <Style Selector="Border.panel">
+    <Setter Property="Background" Value="{DynamicResource SurfaceBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource BorderBrush}" />
+    <Setter Property="BorderThickness" Value="1" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusPanel}" />
+    <Setter Property="Padding" Value="20" />
+  </Style>
+
+  <!-- Badges: soft background + readable text, sentence case -->
+  <Style Selector="Border.badge">
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.badge TextBlock">
+    <Setter Property="FontSize" Value="11" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Border.badge.success">
+    <Setter Property="Background" Value="{DynamicResource SuccessBgBrush}" />
+  </Style>
+  <Style Selector="Border.badge.success TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource SuccessTextBrush}" />
+  </Style>
+  <Style Selector="Border.badge.warning">
+    <Setter Property="Background" Value="{DynamicResource WarningBgBrush}" />
+  </Style>
+  <Style Selector="Border.badge.warning TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource WarningTextBrush}" />
+  </Style>
+  <Style Selector="Border.badge.error">
+    <Setter Property="Background" Value="{DynamicResource ErrorBgBrush}" />
+  </Style>
+  <Style Selector="Border.badge.error TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource ErrorTextBrush}" />
+  </Style>
+  <Style Selector="Border.badge.neutral">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+  </Style>
+  <Style Selector="Border.badge.neutral TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+  </Style>
+
+  <!-- Sidebar navigation: neutral text, accent only on the selected item -->
+  <Style Selector="Button.nav">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="12,8" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource TextPrimaryBrush}" />
+  </Style>
+  <Style Selector="Button.nav.selected">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="Button.nav:pointerover">
+    <Setter Property="Background" Value="{DynamicResource AccentSoftBrush}" />
+  </Style>
+
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="{DynamicResource AccentBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource OnAccentBrush}" />
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+  </Style>
+
+  <Style Selector="TextBox">
+    <Setter Property="CornerRadius" Value="{DynamicResource RadiusControl}" />
+  </Style>
+
+  <Style Selector="TextBlock.fieldLabel">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="Foreground" Value="{DynamicResource TextSecondaryBrush}" />
+  </Style>
+</Styles>

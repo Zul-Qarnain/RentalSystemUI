@@ -43,6 +43,28 @@ For a detailed breakdown of the system architecture, features, and methodology, 
 - Password hashing: BCrypt.Net-Next 4.0.3
 - JSON: Newtonsoft.Json 13.0.4
 
+## Cross-platform app (Avalonia)
+
+Alongside the Windows Forms app there is a cross-platform Avalonia app in `RentalSystemUI.Avalonia/` (`.NET 8`, Avalonia 11.3 + Semi.Avalonia theme). It shares the same core logic through the `RentalSystemUI.Core` class library (models, services, data access - namespaces unchanged).
+
+- **Builds and runs on Windows, Linux and macOS**:
+
+  ```bash
+  dotnet restore RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj
+  dotnet run --project RentalSystemUI.Avalonia/RentalSystemUI.Avalonia.csproj
+  ```
+
+- **Demo mode (free, offline)**: when no `DB_CONNECTION_STRING` is configured (no `.env`), the app runs on rich in-memory sample data and labels itself "Demo mode". Sign in with any of the demo accounts (any password works): `landlord@demo`, `tenant@demo`, `admin@demo`. Actions like approving requests or sending messages mutate only the in-memory demo data.
+- **Live database**: when `DB_CONNECTION_STRING` is configured, the Avalonia app shows a clear notice that the live DB path is not yet wired (no fake data is shown). The Windows Forms app remains the full SQL Server experience.
+- **Tests and CI**: `RentalSystemUI.Tests` (xUnit) covers the shared core logic; GitHub Actions builds the WinForms app on Windows and runs Core + tests on Windows/Linux/macOS. The Avalonia job activates automatically once the project exists.
+- **Headless screenshots** (no display needed):
+
+  ```bash
+  dotnet run --project RentalSystemUI.Avalonia -c Release -- --screenshot <output-dir>
+  ```
+
+- NuGet packages for the Avalonia app (publishing/RID-specific assets) are prepared but not yet published to a feed - see the phase handoff notes.
+
 ## Getting started
 
 ### Prerequisites
@@ -102,18 +124,18 @@ The app starts at the login form.
 ```text
 RentalSystemUI/
 ├── Assets/                      # Images, icons, chatbot system prompt
-├── Controllers/                 # DatabaseHelper, EmailHelper (OTP email)
-├── Data/                        # SQL Server access: Database, DatabaseInitializer, repositories
-├── Forms/                       # UI screens (login, dashboards, property, payment, chatbot)
+├── RentalSystemUI.Core/         # Shared core: Models, Services, Data, Controllers (moved here)
+├── RentalSystemUI.Tests/        # xUnit tests for the shared core logic
+├── RentalSystemUI.Avalonia/     # Cross-platform app (Avalonia 11 + Semi theme)
+├── Forms/                       # WinForms UI screens (login, dashboards, property, payment, chatbot)
 │   ├── DashboardSections/       # Tenant/landlord dashboard panels
 │   └── AdminDashboardSections/  # Admin panels (users, transactions)
 ├── Helpers/
 │   └── Styles.cs                # Central design tokens (palette, type scale, spacing, radii)
-├── Models/                      # Data models (User, Property, Booking, Payment, Review, ...)
-├── Services/                    # Business logic (auth, properties, messages, AI, ...)
 ├── db/                          # SQL scripts for manual database setup
-├── Program.cs                   # Application entry point
-└── RentalSystemUI.sln
+├── Program.cs                   # WinForms application entry point
+├── RentalSystemUI.sln           # Original WinForms solution
+└── RentalSystemUI.CrossPlatform.sln  # Core + Tests + Avalonia
 ```
 
 ## Design tokens

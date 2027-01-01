@@ -193,12 +193,12 @@ namespace RentalSystemUI.Services
                 if (currentUser == null)
                     throw new InvalidOperationException("No active user session.");
 
-                if (!string.Equals(currentUser.UserType, "Landlord", StringComparison.OrdinalIgnoreCase))
+                if (!RentalSystemUI.Models.UserRoles.IsLandlord(currentUser.UserType))
                     throw new UnauthorizedAccessException("Only homeowners can add properties.");
 
                 landlordId = currentUser.UserID;
 
-                if (string.IsNullOrWhiteSpace(status)) status = "Available";
+                if (string.IsNullOrWhiteSpace(status)) status = RentalSystemUI.Models.StatusStrings.PropertyAvailable;
                 if (!availability) availability = true;
 
                 using (SqlConnection conn = new SqlConnection(_connectionString))
@@ -232,13 +232,8 @@ namespace RentalSystemUI.Services
 
                     if (newId > 0 && imagePaths != null && imagePaths.Count > 0)
                     {
-                        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                        foreach (var path in imagePaths)
+                        foreach (var p in ImagePathNormalizer.Normalize(imagePaths))
                         {
-                            if (string.IsNullOrWhiteSpace(path)) continue;
-                            var p = path.Trim();
-                            if (!seen.Add(p)) continue;
-
                             string imgSql = "INSERT INTO PROPERTY_IMAGES (PropertyID, ImagePath) VALUES (@PID, @Path)";
                             SqlCommand imgCmd = new SqlCommand(imgSql, conn);
                             imgCmd.Parameters.AddWithValue("@PID", newId);
@@ -296,13 +291,8 @@ namespace RentalSystemUI.Services
                         delCmd.Parameters.AddWithValue("@PID", propertyId);
                         delCmd.ExecuteNonQuery();
 
-                        var seen = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                        foreach (var path in imagePaths)
+                        foreach (var p in ImagePathNormalizer.Normalize(imagePaths))
                         {
-                            if (string.IsNullOrWhiteSpace(path)) continue;
-                            var p = path.Trim();
-                            if (!seen.Add(p)) continue;
-
                             string imgSql = "INSERT INTO PROPERTY_IMAGES (PropertyID, ImagePath) VALUES (@PID, @Path)";
                             SqlCommand imgCmd = new SqlCommand(imgSql, conn);
                             imgCmd.Parameters.AddWithValue("@PID", propertyId);
@@ -360,90 +350,25 @@ namespace RentalSystemUI.Services
 
                 using (SqlConnection conn = new SqlConnection(_connectionString))
                 {
-                    var where = new List<string>();
                     string baseQuery = @"SELECT p.PropertyID, p.Title, p.Description, p.Address, p.City, p.RentAmount, p.Status, p.CreatedAt,
                                      (SELECT COUNT(*) FROM REVIEWS r WHERE r.PropertyID = p.PropertyID) AS ReviewCount,
                                      (SELECT TOP 1 ImagePath FROM PROPERTY_IMAGES pi WHERE pi.PropertyID = p.PropertyID) AS FirstImage,
                                      p.AvailabilityStatus, p.Rooms, p.Kitchen, p.WashRoom, p.IsPetAllowed, p.IsAC
                                      FROM PROPERTIES p";
 
-                    if (filter.OnlyAvailable)
-                    {
-                        // Show all, but we will mark Rented in UI. 
-                        // If strict availability is needed we can re-enable, but for now user wants to see Booked properties.
-                        // where.Add("p.Status = 'Available'");
-                        // where.Add("p.AvailabilityStatus = 1");
-                    }
+                    // The WHERE clause and its parameters are built by a pure helper
+                    // (PropertySearchQueryBuilder) with identical rules to before:
+                    // OnlyAvailable is intentionally a no-op (booked properties are shown too)
+                    // and the AC filter is ignored even if set.
+                    var (whereSql, searchParameters) = PropertySearchQueryBuilder.Build(filter);
 
-
-                    if (!string.IsNullOrWhiteSpace(filter.SearchText))
-                    {
-                        where.Add("(p.City LIKE @q OR p.Address LIKE @q OR p.Title LIKE @q)");
-                    }
-
-                    // Price: only apply when provided by UI.
-                    if (filter.MaxMonthlyRent.HasValue)
-                    {
-                        where.Add("p.RentAmount <= @maxRent");
-                    }
-
-                    if (filter.Bedrooms.HasValue)
-                    {
-                        where.Add("p.Rooms >= @rooms");
-                    }
-
-                    if (filter.Kitchens.HasValue)
-                    {
-                        where.Add("p.Kitchen >= @kitchen");
-                    }
-
-                    if (filter.Washrooms.HasValue)
-                    {
-                        where.Add("p.WashRoom >= @wash");
-                    }
-
-                    if (filter.Corridors.HasValue)
-                    {
-                        where.Add("(COL_LENGTH('PROPERTIES','Corridors') IS NULL OR p.Corridors >= @corridors)");
-                    }
-
-                    if (filter.MinSquareFeet.HasValue && filter.MinSquareFeet.Value > 0)
-                    {
-                        where.Add("(COL_LENGTH('PROPERTIES','SquareFeet') IS NULL OR p.SquareFeet >= @sqft)");
-                    }
-
-                    // Pet filter: only apply when explicitly requested (UI sets to true)
-                    if (filter.PetFriendly.HasValue && filter.PetFriendly.Value)
-                    {
-                        where.Add("p.IsPetAllowed = 1");
-                    }
-
-                    // AC filter removed from UI; ignore even if set for safety
-
-                    string sql = baseQuery;
-                    if (where.Count > 0)
-                    {
-                        sql += " WHERE " + string.Join(" AND ", where);
-                    }
-                    sql += " ORDER BY p.CreatedAt DESC";
+                    string sql = baseQuery + whereSql + " ORDER BY p.CreatedAt DESC";
 
                     SqlCommand cmd = new SqlCommand(sql, conn);
                     cmd.CommandTimeout = 3;
 
-                    if (!string.IsNullOrWhiteSpace(filter.SearchText))
-                        cmd.Parameters.AddWithValue("@q", "%" + filter.SearchText.Trim() + "%");
-                    if (filter.MaxMonthlyRent.HasValue)
-                        cmd.Parameters.AddWithValue("@maxRent", filter.MaxMonthlyRent.Value);
-                    if (filter.Bedrooms.HasValue)
-                        cmd.Parameters.AddWithValue("@rooms", filter.Bedrooms.Value);
-                    if (filter.Kitchens.HasValue)
-                        cmd.Parameters.AddWithValue("@kitchen", filter.Kitchens.Value);
-                    if (filter.Washrooms.HasValue)
-                        cmd.Parameters.AddWithValue("@wash", filter.Washrooms.Value);
-                    if (filter.Corridors.HasValue)
-                        cmd.Parameters.AddWithValue("@corridors", filter.Corridors.Value);
-                    if (filter.MinSquareFeet.HasValue && filter.MinSquareFeet.Value > 0)
-                        cmd.Parameters.AddWithValue("@sqft", filter.MinSquareFeet.Value);
+                    foreach (var kv in searchParameters)
+                        cmd.Parameters.AddWithValue(kv.Key, kv.Value);
 
                     conn.Open();
                     using (SqlDataReader reader = cmd.ExecuteReader())
@@ -486,6 +411,7 @@ namespace RentalSystemUI.Services
     public class PropertyModel
     {
         public int PropertyID { get; set; }
+        public int LandlordID { get; set; }
         public string Title { get; set; } = "";
         public string Description { get; set; } = "";
         public string Address { get; set; } = "";

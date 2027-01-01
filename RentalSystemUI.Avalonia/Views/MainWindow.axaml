@@ -1,0 +1,7 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RentalSystemUI.Avalonia.Views.MainWindow"
+        Width="1400" Height="900" MinWidth="1100" MinHeight="700"
+        Title="RentalSystem"
+        Background="{DynamicResource PageBrush}">
+</Window>

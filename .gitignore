@@ -366,6 +366,9 @@ FodyWeavers.xsd
 .env
 .env.*
 
+# Local debug artefacts (never commit password material)
+admin_hash.txt
+
 #AI
 .idea
 .idea.*

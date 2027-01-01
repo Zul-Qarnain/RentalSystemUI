@@ -11,7 +11,7 @@ namespace RentalSystemUI.Models
         public DateTime EndDate { get; set; }
         public int? DurationMonths { get; set; }
         public decimal TotalAmount { get; set; }
-        public string Status { get; set; } = "Pending"; // Pending, Approved, Rejected
+        public string Status { get; set; } = StatusStrings.BookingPending; // Pending, Approved, Rejected, Terminated
         public DateTime CreatedAt { get; set; }
     }
 }
