@@ -33,37 +33,37 @@ namespace RentalSystemUI.Services
 
         public void ApproveBooking(int bookingId)
         {
-            _repo.UpdateBookingStatus(bookingId, "Approved");
+            _repo.UpdateBookingStatus(bookingId, StatusStrings.BookingApproved);
 
 // Notify tenant about booking approval
             var info = _repo.GetBookingNotificationInfo(bookingId);
             if (info.HasValue)
             {
-                _notifications.Notify(info.Value.TenantId, "Booking Approved", $"Your booking for '{info.Value.PropertyTitle}' has been approved.");
+                _notifications.Notify(info.Value.TenantId, NotificationMessages.BookingApprovedTitle, NotificationMessages.BookingApproved(info.Value.PropertyTitle));
             }
         }
 
         public void RejectBooking(int bookingId)
         {
-            _repo.UpdateBookingStatus(bookingId, "Rejected");
+            _repo.UpdateBookingStatus(bookingId, StatusStrings.BookingRejected);
 
 // Notify tenant about booking rejection
             var info = _repo.GetBookingNotificationInfo(bookingId);
             if (info.HasValue)
             {
-                _notifications.Notify(info.Value.TenantId, "Booking Rejected", $"Your booking for '{info.Value.PropertyTitle}' has been rejected.");
+                _notifications.Notify(info.Value.TenantId, NotificationMessages.BookingRejectedTitle, NotificationMessages.BookingRejected(info.Value.PropertyTitle));
             }
         }
 
         public void TerminateBooking(int bookingId)
         {
-            _repo.UpdateBookingStatus(bookingId, "Terminated");
+            _repo.UpdateBookingStatus(bookingId, StatusStrings.BookingTerminated);
 
 // Notify tenant about booking termination
             var info = _repo.GetBookingNotificationInfo(bookingId);
             if (info.HasValue)
             {
-                _notifications.Notify(info.Value.TenantId, "Booking Terminated", $"Your booking for '{info.Value.PropertyTitle}' has been terminated by the landlord.");
+                _notifications.Notify(info.Value.TenantId, NotificationMessages.BookingTerminatedTitle, NotificationMessages.BookingTerminated(info.Value.PropertyTitle));
             }
         }
 
@@ -75,12 +75,12 @@ namespace RentalSystemUI.Services
 
         public void VerifyPayment(int paymentId)
         {
-            _repo.UpdatePaymentStatus(paymentId, "Verified");
+            _repo.UpdatePaymentStatus(paymentId, StatusStrings.PaymentVerified);
         }
-         
+
          public void RejectPayment(int paymentId)
         {
-            _repo.UpdatePaymentStatus(paymentId, "Rejected");
+            _repo.UpdatePaymentStatus(paymentId, StatusStrings.PaymentRejected);
         }
 
         // --- REVIEWS ---

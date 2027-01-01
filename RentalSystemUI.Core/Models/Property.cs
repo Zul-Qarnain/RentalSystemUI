@@ -9,7 +9,7 @@ namespace RentalSystemUI.Models
         public string Address { get; set; } = string.Empty;
         public string City { get; set; } = string.Empty;
         public decimal RentAmount { get; set; }
-        public string Status { get; set; } = "Available";
+        public string Status { get; set; } = StatusStrings.PropertyAvailable;
         public string Description { get; set; } = string.Empty;
         public int LandlordID { get; set; }
 

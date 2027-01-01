@@ -8,7 +8,7 @@ namespace RentalSystemUI.Models
         public int PropertyID { get; set; }
         public int TenantID { get; set; }
         public DateTime ApplicationDate { get; set; }
-        public string Status { get; set; } = "Pending"; // Pending, Accepted, Rejected
+        public string Status { get; set; } = StatusStrings.ApplicationPending; // Pending, Accepted, Rejected
         public string Message { get; set; } = string.Empty;
 
         // Navigation / View Properties

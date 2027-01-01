@@ -9,6 +9,6 @@ namespace RentalSystemUI.Models
         public string Email { get; set; } = string.Empty;
         public string PasswordHash { get; set; } = string.Empty;
         public string Phone { get; set; } = string.Empty;
-        public string UserType { get; set; } = "Tenant"; // Tenant or Landlord
+        public string UserType { get; set; } = UserRoles.Tenant; // Tenant or Landlord
     }
 }

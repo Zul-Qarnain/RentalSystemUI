@@ -21,6 +21,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="RentalSystemUI.Core\RentalSystemUI.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
     <Compile Update="Properties\Resources.Designer.cs">
       <DesignTime>True</DesignTime>
       <AutoGen>True</AutoGen>
@@ -29,6 +33,16 @@
     <Compile Remove="info\**" />
     <EmbeddedResource Remove="info\**" />
     <None Remove="info\**" />
+    <!-- Sub-projects live under this directory; keep SDK globbing from double-compiling them. -->
+    <Compile Remove="RentalSystemUI.Core\**" />
+    <EmbeddedResource Remove="RentalSystemUI.Core\**" />
+    <None Remove="RentalSystemUI.Core\**" />
+    <Compile Remove="RentalSystemUI.Tests\**" />
+    <EmbeddedResource Remove="RentalSystemUI.Tests\**" />
+    <None Remove="RentalSystemUI.Tests\**" />
+    <Compile Remove="RentalSystemUI.Avalonia\**" />
+    <EmbeddedResource Remove="RentalSystemUI.Avalonia\**" />
+    <None Remove="RentalSystemUI.Avalonia\**" />
   </ItemGroup>
 
   <ItemGroup>

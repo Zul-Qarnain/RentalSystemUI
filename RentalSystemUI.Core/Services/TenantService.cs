@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using System.Linq;
 using RentalSystemUI.Data;
 using RentalSystemUI.Models;
 
@@ -54,16 +53,7 @@ namespace RentalSystemUI.Services
 
         public (int PaidCount, int UnpaidCount, decimal PaidTotal, decimal UnpaidTotal) GetPaymentSummary(int tenantId)
         {
-            var list = GetPayments(tenantId);
-            var paid = list.Where(p => p.Status == "Verified" || p.Status == "Paid").ToList();
-            var unpaid = list.Where(p => p.Status == "Pending" || p.Status == "Overdue").ToList();
-
-            return (
-                paid.Count,
-                unpaid.Count,
-                paid.Sum(p => p.Amount),
-                unpaid.Sum(p => p.Amount)
-            );
+            return PaymentSummaryCalculator.ComputeSummary(GetPayments(tenantId));
         }
 
         public List<Review> GetReviewsByTenant(int tenantId)

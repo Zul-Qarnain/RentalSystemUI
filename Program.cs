@@ -43,13 +43,9 @@ namespace RentalSystemUI
                     return;
                 }
 
-                // Run the App
-                //Application.Run(new HomeownerDashboard());
-                //Application.Run(new UserDashboard(1));
-                string hash = BCrypt.Net.BCrypt.HashPassword("admin123");
-                File.WriteAllText("admin_hash.txt", hash);
-
                 // START UI: Loads the Login Form (Form1) to begin the user session.
+                // (Debug leftover that wrote admin_hash.txt with a bcrypt of "admin123"
+                // on every launch was removed — do not regenerate password material to disk.)
                 Application.Run(new Form1());
             }
             catch (Exception ex)

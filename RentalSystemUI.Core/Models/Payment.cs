@@ -12,7 +12,7 @@ namespace RentalSystemUI.Models
         public int PropertyID { get; set; }
         public decimal Amount { get; set; }
         public DateTime? PaymentDate { get; set; }
-        public string Status { get; set; } = "Verified"; // Verified, Failed
+        public string Status { get; set; } = StatusStrings.PaymentVerified; // Verified, Failed
         public string TransactionID { get; set; } = string.Empty;
         public string PaymentMethod { get; set; } = string.Empty;
 
